@@ -12,6 +12,9 @@ interface LightboxModalProps {
   onChangeIndex: (nextIndex: number) => void;
 }
 
+/**
+ * Sharp-edged museum gallery inspector (zero bubbly SaaS dialog chrome).
+ */
 export function LightboxModal({
   project,
   assetIndex,
@@ -57,59 +60,57 @@ export function LightboxModal({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#240303]/88 p-3 backdrop-blur-md sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#200303]/90 p-3 backdrop-blur-sm sm:p-8"
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 16 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.97, y: 10 }}
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 12 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="surface-paper relative grid max-h-[92svh] w-full max-w-6xl overflow-y-auto rounded-[2rem] bg-[#FAF8F5] shadow-2xl lg:grid-cols-12 lg:overflow-hidden"
+            className="surface-paper relative grid max-h-[92svh] w-full max-w-6xl overflow-y-auto bg-[#FAF8F5] shadow-2xl lg:grid-cols-12 lg:overflow-hidden"
           >
-            {/* Close button */}
+            {/* Sharp close button */}
             <button
               type="button"
               onClick={onClose}
               aria-label={copy.closeLightbox}
-              className="absolute top-4 right-4 z-20 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#990404]/20 bg-white text-[#8F0B0B] shadow-md transition-colors hover:bg-[#AA1313] hover:text-white"
+              className="absolute top-4 right-4 z-20 inline-flex h-10 w-10 cursor-pointer items-center justify-center bg-white text-[#8F0B0B] transition-colors hover:bg-[#AA1313] hover:text-white"
             >
               <X className="h-5 w-5" />
             </button>
 
-            {/* Left: Full Artwork Stage */}
-            <div className="surface-crimson-deep relative flex flex-col justify-between bg-[#8F0B0B] p-5 text-white sm:p-8 lg:col-span-7">
+            {/* Left: Full Crimson Gallery Mat */}
+            <div className="surface-crimson-deep relative flex flex-col justify-between bg-[#8F0B0B] p-6 text-white sm:p-10 lg:col-span-7">
               <div className="flex items-center justify-between pr-12 text-xs font-bold tracking-[0.2em] text-white/80 uppercase lg:pr-0">
                 <span>
-                  {project.number} · {project.client}
+                  {project.roman} · {project.client}
                 </span>
                 <span>
                   0{assetIndex + 1} / 0{project.assets.length}
                 </span>
               </div>
 
-              {/* Active Image */}
-              <div className="relative my-5 flex min-h-[280px] flex-1 items-center justify-center sm:min-h-[420px]">
+              <div className="relative my-6 flex min-h-[280px] flex-1 items-center justify-center sm:min-h-[430px]">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={project.assets[assetIndex].id}
-                    initial={{ opacity: 0, x: 14 }}
+                    initial={{ opacity: 0, x: 16 }}
                     animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -14 }}
+                    exit={{ opacity: 0, x: -16 }}
                     transition={{ duration: 0.22 }}
-                    className="relative flex max-h-[54svh] items-center justify-center"
+                    className="relative flex max-h-[56svh] items-center justify-center"
                   >
                     <img
                       src={project.assets[assetIndex].src}
                       width={project.assets[assetIndex].width}
                       height={project.assets[assetIndex].height}
                       alt={project.assets[assetIndex].alt[locale]}
-                      className="max-h-[54svh] w-auto rounded-xl object-contain shadow-[0_24px_48px_-14px_rgba(24,2,2,0.75)]"
+                      className="max-h-[56svh] w-auto object-contain shadow-[0_24px_48px_-14px_rgba(24,2,2,0.75)]"
                     />
                   </motion.div>
                 </AnimatePresence>
 
-                {/* Prev / Next arrows */}
                 {project.assets.length > 1 && (
                   <>
                     <button
@@ -121,7 +122,7 @@ export function LightboxModal({
                         )
                       }
                       aria-label={copy.prevImage}
-                      className="absolute left-0 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white/95 text-[#8F0B0B] shadow-lg transition-transform hover:scale-105"
+                      className="absolute left-0 inline-flex h-11 w-11 cursor-pointer items-center justify-center bg-white/95 text-[#8F0B0B] transition-colors hover:bg-white"
                     >
                       <ChevronLeft className="h-5 w-5" />
                     </button>
@@ -131,7 +132,7 @@ export function LightboxModal({
                         onChangeIndex((assetIndex + 1) % project.assets.length)
                       }
                       aria-label={copy.nextImage}
-                      className="absolute right-0 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white/95 text-[#8F0B0B] shadow-lg transition-transform hover:scale-105"
+                      className="absolute right-0 inline-flex h-11 w-11 cursor-pointer items-center justify-center bg-white/95 text-[#8F0B0B] transition-colors hover:bg-white"
                     >
                       <ChevronRight className="h-5 w-5" />
                     </button>
@@ -139,8 +140,8 @@ export function LightboxModal({
                 )}
               </div>
 
-              {/* Thumbnail strip */}
-              <div className="flex items-center justify-center gap-2.5 overflow-x-auto pt-2">
+              {/* Crisp thumbnail strip */}
+              <div className="flex items-center justify-center gap-3 overflow-x-auto pt-2">
                 {project.assets.map((asset, i) => {
                   const selected = i === assetIndex;
                   return (
@@ -149,10 +150,10 @@ export function LightboxModal({
                       type="button"
                       onClick={() => onChangeIndex(i)}
                       aria-label={`${asset.title[locale]} (${i + 1})`}
-                      className={`h-14 w-14 shrink-0 cursor-pointer overflow-hidden rounded-lg border-2 transition-all ${
+                      className={`h-14 w-14 shrink-0 cursor-pointer overflow-hidden transition-all ${
                         selected
-                          ? "scale-105 border-white opacity-100 shadow-md"
-                          : "border-transparent opacity-55 hover:opacity-90"
+                          ? "opacity-100 ring-2 ring-white"
+                          : "opacity-45 hover:opacity-85"
                       }`}
                     >
                       <img
@@ -168,8 +169,8 @@ export function LightboxModal({
               </div>
             </div>
 
-            {/* Right: Editorial Case Study Panel */}
-            <div className="flex flex-col justify-between bg-[#FAF8F5] p-6 text-[#580B0B] sm:p-9 lg:col-span-5 lg:overflow-y-auto">
+            {/* Right: Pure Editorial Monograph Panel */}
+            <div className="flex flex-col justify-between bg-[#FAF8F5] p-7 text-[#590A0A] sm:p-10 lg:col-span-5 lg:overflow-y-auto">
               <div>
                 <span className="font-brush text-4xl font-bold text-[#990404]">
                   {project.scriptTitle}
@@ -178,56 +179,44 @@ export function LightboxModal({
                   {project.client}
                 </h3>
                 {project.subtitle && (
-                  <p className="text-sm font-semibold text-[#7A2C2C]">
+                  <p className="text-sm font-semibold text-[#7E2B2B]">
                     {project.subtitle}
                   </p>
                 )}
 
-                <div className="mt-4 rounded-2xl border border-[#990404]/15 bg-white px-4 py-3">
-                  <p className="text-[11px] font-bold tracking-[0.18em] text-[#8F0B0B]/70 uppercase">
+                <div className="mt-6">
+                  <p className="text-[11px] font-bold tracking-[0.18em] text-[#990404]/70 uppercase">
                     {project.assets[assetIndex].badge ?? project.role[locale]}
                   </p>
-                  <p className="font-editorial mt-0.5 text-base font-bold text-[#8F0B0B]">
+                  <p className="font-editorial italic mt-1 text-xl font-semibold text-[#8F0B0B]">
                     {project.assets[assetIndex].title[locale]}
                   </p>
                 </div>
 
-                <p className="font-editorial mt-5 text-base leading-relaxed text-[#580B0B]">
+                <p className="font-editorial mt-5 text-base leading-[1.78] text-[#590A0A]">
                   {project.summary[locale]}
                 </p>
                 {project.extended && (
-                  <p className="font-editorial mt-3 text-sm leading-relaxed text-[#7A2C2C]">
+                  <p className="font-editorial mt-3 text-sm leading-[1.78] text-[#7E2B2B]">
                     {project.extended[locale]}
                   </p>
                 )}
 
-                <div className="mt-6">
-                  <p className="text-[11px] font-bold tracking-[0.2em] text-[#8F0B0B]/70 uppercase">
-                    {locale === "en" ? "Deliverables" : "Entregables"}
-                  </p>
-                  <div className="mt-2.5 flex flex-wrap gap-1.5">
-                    {project.deliverables[locale].map((del) => (
-                      <span
-                        key={del}
-                        className="rounded-full bg-[#AA1313]/10 px-3 py-1 text-xs font-semibold text-[#8F0B0B]"
-                      >
-                        {del}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+                <p className="mt-6 text-xs font-semibold tracking-[0.14em] text-[#990404]/75 uppercase">
+                  {project.deliverables[locale].join("  ·  ")}
+                </p>
               </div>
 
-              <div className="mt-7 flex flex-wrap items-center gap-2.5 border-t border-[#990404]/15 pt-5">
+              <div className="mt-8 flex flex-wrap items-center gap-6">
                 {project.links.map((link) => (
                   <a
                     key={link.url}
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#AA1313] px-4 py-2.5 text-xs font-bold tracking-wide text-white transition-colors hover:bg-[#8F0B0B]"
+                    className="editorial-link inline-flex items-center gap-2 text-sm font-bold tracking-wide text-[#990404]"
                   >
-                    <SocialIcon platform={link.platform} className="h-3.5 w-3.5" />
+                    <SocialIcon platform={link.platform} className="h-4 w-4" />
                     <span>{link.label}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>

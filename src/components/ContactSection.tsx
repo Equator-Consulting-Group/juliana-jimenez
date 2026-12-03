@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "motion/react";
-import { ArrowUpRight, Check, Copy, Mail, Phone, Send } from "lucide-react";
+import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { SocialIcon } from "./SocialIcons";
 import { CONTACT_INFO, UI_COPY, type Locale } from "../data/portfolio";
 
@@ -8,45 +8,33 @@ interface ContactSectionProps {
   locale: Locale;
 }
 
+/**
+ * Pure Page 11 Epilogue: Full-bleed Loyola portrait paired with
+ * signature #AA1313 crimson canvas. Zero SaaS form boxes, zero pills.
+ */
 export function ContactSection({ locale }: ContactSectionProps) {
   const copy = UI_COPY[locale].contact;
   const [copiedField, setCopiedField] = useState<"email" | "phone" | null>(null);
-  const [selectedTopicIndex, setSelectedTopicIndex] = useState(0);
-  const [note, setNote] = useState("");
 
   const handleCopy = async (value: string, field: "email" | "phone") => {
     try {
       await navigator.clipboard.writeText(value);
       setCopiedField(field);
-      window.setTimeout(() => setCopiedField(null), 2200);
+      window.setTimeout(() => setCopiedField(null), 2000);
     } catch {
-      // Fallback if clipboard API is restricted
       setCopiedField(field);
       window.setTimeout(() => setCopiedField(null), 1800);
     }
   };
-
-  const activeTopic = copy.topics[selectedTopicIndex] ?? copy.topics[0];
-  const mailtoSubject = encodeURIComponent(
-    `${activeTopic} · ${CONTACT_INFO.name}`
-  );
-  const mailtoBody = encodeURIComponent(
-    note.trim()
-      ? `${locale === "en" ? "Hi Juliana," : "Hola Juliana,"}\n\n${note.trim()}\n`
-      : locale === "en"
-        ? `Hi Juliana,\n\nI just saw your portfolio and would love to connect regarding ${activeTopic.toLowerCase()}.\n`
-        : `Hola Juliana,\n\nAcabo de ver tu portafolio y me encantaría conversar sobre ${activeTopic.toLowerCase()}.\n`
-  );
-  const mailtoHref = `mailto:${CONTACT_INFO.email}?subject=${mailtoSubject}&body=${mailtoBody}`;
 
   return (
     <section
       id="contact"
       className="anchor-section surface-crimson relative overflow-hidden bg-[#AA1313] text-white"
     >
-      <div className="grid min-h-[780px] lg:grid-cols-12">
-        {/* Left: Full-bleed Loyola Portrait echoing Page 11 */}
-        <div className="relative min-h-[440px] overflow-hidden bg-[#2D0404] lg:col-span-5 lg:min-h-full">
+      <div className="grid min-h-[760px] lg:grid-cols-12">
+        {/* Left: Uncluttered full-bleed Loyola portrait */}
+        <div className="relative min-h-[460px] overflow-hidden bg-[#280404] lg:col-span-5 lg:min-h-full">
           <img
             src="/images/juliana-loyola.webp"
             width={927}
@@ -55,178 +43,110 @@ export function ContactSection({ locale }: ContactSectionProps) {
             loading="lazy"
             className="h-full w-full object-cover object-top"
           />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2D0404]/75 via-transparent to-transparent"
-          />
-          <div className="absolute inset-x-5 bottom-5 flex items-center justify-between gap-3 rounded-2xl border border-white/25 bg-[#2D0404]/70 px-4 py-3 text-xs font-medium text-white backdrop-blur-md">
-            <span>{copy.campusCaption}</span>
-          </div>
         </div>
 
-        {/* Right: Signature Crimson Interactive Contact Studio */}
-        <div className="relative flex flex-col justify-center bg-[#AA1313] px-5 py-16 sm:px-10 sm:py-20 lg:col-span-7 lg:px-14 xl:px-20">
+        {/* Right: Pure Crimson Editorial Epilogue */}
+        <div className="relative flex flex-col justify-center bg-[#AA1313] px-6 py-16 sm:px-12 sm:py-24 lg:col-span-7 lg:px-16 xl:px-24">
           <div
             aria-hidden="true"
-            className="halftone-subtle pointer-events-none absolute inset-0 opacity-35"
+            className="halftone-subtle pointer-events-none absolute inset-0 opacity-30"
           />
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6 }}
-            className="relative z-10 max-w-2xl"
+            transition={{ duration: 0.65 }}
+            className="relative z-10 max-w-xl"
           >
-            <p className="text-xs font-bold tracking-[0.24em] text-white/80 uppercase">
-              {copy.kicker}
-            </p>
-
-            <h2 className="font-sans-ui italic mt-3 text-[clamp(2.5rem,5.5vw,4.3rem)] font-extrabold leading-[1.02] tracking-tight text-white">
+            <h2 className="font-sans-ui italic text-[clamp(2.8rem,6vw,4.8rem)] font-extrabold leading-[0.98] tracking-tight text-white">
               {copy.heading}
             </h2>
 
-            <p className="font-editorial italic mt-4 text-xl font-medium text-white/95 sm:text-2xl">
+            <p className="font-editorial italic mt-6 text-2xl font-medium text-white/95 sm:text-[1.65rem]">
               {copy.tagline}
             </p>
 
-            <div className="font-editorial italic mt-6 space-y-4 text-base leading-relaxed text-white/90 sm:text-[1.08rem]">
+            <div className="font-editorial italic mt-7 space-y-5 text-lg leading-[1.72] text-white/92 sm:text-[1.16rem]">
               <p>{copy.p1}</p>
               <p>{copy.p2}</p>
               <p className="font-semibold text-white">{copy.p3}</p>
             </div>
 
-            {/* Direct Contact Row with One-Click Copy */}
-            <div className="mt-9 grid gap-3.5 sm:grid-cols-2">
-              <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/25 bg-[#8F0B0B]/70 px-4 py-3.5 backdrop-blur-sm">
-                <div className="min-w-0">
-                  <span className="flex items-center gap-1.5 text-[11px] font-bold tracking-[0.16em] text-white/75 uppercase">
-                    <Mail className="h-3.5 w-3.5" />
-                    <span>{copy.emailLabel}</span>
-                  </span>
+            {/* Direct Editorial Contact Typography (zero boxed cards) */}
+            <div className="mt-12 space-y-7">
+              <div>
+                <p className="text-xs font-extrabold tracking-[0.2em] text-white/75 uppercase">
+                  {copy.emailLabel}
+                </p>
+                <div className="mt-1.5 flex flex-wrap items-baseline gap-x-5 gap-y-2">
                   <a
                     href={`mailto:${CONTACT_INFO.email}`}
-                    className="mt-1 block truncate text-sm font-bold text-white underline-offset-4 hover:underline"
+                    className="editorial-link text-xl font-semibold tracking-tight text-white sm:text-2xl"
                   >
                     {CONTACT_INFO.email}
                   </a>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(CONTACT_INFO.email, "email")}
+                    className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-bold tracking-[0.16em] text-white/70 uppercase transition-colors hover:text-white"
+                  >
+                    {copiedField === "email" ? (
+                      <>
+                        <Check className="h-3.5 w-3.5" />
+                        <span>{copy.copiedHint}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        <span>{copy.copyHint}</span>
+                      </>
+                    )}
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => handleCopy(CONTACT_INFO.email, "email")}
-                  className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[11px] font-bold text-[#8F0B0B] transition-transform hover:scale-105"
-                >
-                  {copiedField === "email" ? (
-                    <>
-                      <Check className="h-3.5 w-3.5" />
-                      <span>{copy.copied}</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5" />
-                      <span>{copy.copy}</span>
-                    </>
-                  )}
-                </button>
               </div>
 
-              <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/25 bg-[#8F0B0B]/70 px-4 py-3.5 backdrop-blur-sm">
-                <div className="min-w-0">
-                  <span className="flex items-center gap-1.5 text-[11px] font-bold tracking-[0.16em] text-white/75 uppercase">
-                    <Phone className="h-3.5 w-3.5" />
-                    <span>{copy.phoneLabel}</span>
-                  </span>
+              <div>
+                <p className="text-xs font-extrabold tracking-[0.2em] text-white/75 uppercase">
+                  {copy.phoneLabel}
+                </p>
+                <div className="mt-1.5 flex flex-wrap items-baseline gap-x-5 gap-y-2">
                   <a
                     href={CONTACT_INFO.phoneHref}
-                    className="mt-1 block truncate text-sm font-bold text-white underline-offset-4 hover:underline"
+                    className="editorial-link text-xl font-semibold tracking-tight text-white sm:text-2xl"
                   >
                     {CONTACT_INFO.phoneDisplay}
                   </a>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(CONTACT_INFO.phoneDisplay, "phone")}
+                    className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-bold tracking-[0.16em] text-white/70 uppercase transition-colors hover:text-white"
+                  >
+                    {copiedField === "phone" ? (
+                      <>
+                        <Check className="h-3.5 w-3.5" />
+                        <span>{copy.copiedHint}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        <span>{copy.copyHint}</span>
+                      </>
+                    )}
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => handleCopy(CONTACT_INFO.phoneDisplay, "phone")}
-                  className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[11px] font-bold text-[#8F0B0B] transition-transform hover:scale-105"
-                >
-                  {copiedField === "phone" ? (
-                    <>
-                      <Check className="h-3.5 w-3.5" />
-                      <span>{copy.copied}</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5" />
-                      <span>{copy.copy}</span>
-                    </>
-                  )}
-                </button>
-              </div>
-            </div>
-
-            {/* Interactive Collaboration Note Builder */}
-            <div className="mt-7 rounded-3xl border border-white/25 bg-[#870A0A]/80 p-5 backdrop-blur-sm sm:p-6">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="font-editorial text-lg font-bold text-white">
-                  {copy.composerTitle}
-                </h3>
-                <span className="text-xs text-white/75">
-                  {copy.composerSubtitle}
-                </span>
               </div>
 
-              <div className="mt-3.5 flex flex-wrap gap-2">
-                {copy.topics.map((topic, idx) => {
-                  const active = idx === selectedTopicIndex;
-                  return (
-                    <button
-                      key={topic}
-                      type="button"
-                      onClick={() => setSelectedTopicIndex(idx)}
-                      aria-pressed={active}
-                      className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all ${
-                        active
-                          ? "border-white bg-white text-[#8F0B0B]"
-                          : "border-white/30 bg-white/10 text-white hover:border-white/70"
-                      }`}
-                    >
-                      {topic}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="mt-4">
-                <label htmlFor="contact-note" className="sr-only">
-                  {copy.notePlaceholder}
-                </label>
-                <input
-                  id="contact-note"
-                  type="text"
-                  value={note}
-                  onChange={(e) => setNote(e.target.value)}
-                  placeholder={copy.notePlaceholder}
-                  className="w-full rounded-2xl border border-white/30 bg-white/10 px-4 py-3 text-sm text-white placeholder:text-white/65 focus:border-white focus:bg-white/15 focus:outline-none"
-                />
-              </div>
-
-              <div className="mt-4 flex flex-wrap items-center gap-3">
-                <a
-                  href={mailtoHref}
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-extrabold tracking-wide text-[#8F0B0B] shadow-lg transition-transform hover:-translate-y-0.5"
-                >
-                  <Send className="h-3.5 w-3.5" />
-                  <span>{copy.sendDraft}</span>
-                </a>
-
+              <div className="pt-2">
                 <a
                   href={CONTACT_INFO.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-5 py-2.5 text-xs font-bold tracking-wide text-white transition-colors hover:border-white hover:bg-white/20"
+                  className="editorial-link inline-flex items-center gap-2.5 text-lg font-bold tracking-wide text-white"
                 >
-                  <SocialIcon platform="linkedin" className="h-3.5 w-3.5" />
+                  <SocialIcon platform="linkedin" className="h-5 w-5" />
                   <span>LinkedIn</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
+                  <ArrowUpRight className="h-4 w-4" />
                 </a>
               </div>
             </div>

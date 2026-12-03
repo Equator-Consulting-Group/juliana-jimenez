@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { ArrowUpRight, Expand, LayoutGrid, List } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { HalftoneCanvas } from "./HalftoneCanvas";
 import { SocialIcon } from "./SocialIcons";
 import {
@@ -19,7 +19,10 @@ interface ProjectsShowcaseProps {
 
 type ViewMode = "editorial" | "index";
 
-function CreativeCard({
+/**
+ * Sharp, museum-grade gallery plate (zero rounded pills, zero borders).
+ */
+function GalleryPlate({
   asset,
   locale,
   onClick,
@@ -34,7 +37,7 @@ function CreativeCard({
     <button
       type="button"
       onClick={onClick}
-      className="editorial-frame group relative block w-full cursor-pointer overflow-hidden rounded-xl bg-[#7A0909] text-left shadow-[0_18px_36px_-18px_rgba(32,2,2,0.55)]"
+      className="gallery-plate group relative block w-full cursor-pointer overflow-hidden bg-[#7A0909] text-left"
       aria-label={`${UI_COPY[locale].projects.inspectPiece}: ${asset.title[locale]}`}
     >
       <div className={`relative w-full overflow-hidden ${aspectClass}`}>
@@ -44,122 +47,124 @@ function CreativeCard({
           height={asset.height}
           alt={asset.alt[locale]}
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
         />
 
-        {/* Subtle bottom vignette on hover */}
+        {/* Subtle editorial caption scrim on hover */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2D0404]/75 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#240303]/80 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         />
 
-        {/* View count or format pill (visible when present) */}
         {asset.badge && (
-          <span className="absolute top-3 left-3 rounded-full bg-[#2D0404]/80 px-2.5 py-1 text-[11px] font-bold tracking-wide text-white backdrop-blur-sm">
+          <span className="absolute top-3 left-3 bg-[#240303]/80 px-2.5 py-1 text-[11px] font-bold tracking-[0.12em] text-white uppercase backdrop-blur-sm">
             {asset.badge}
           </span>
         )}
 
-        {/* Hover inspect affordance */}
-        <span className="absolute right-3 bottom-3 inline-flex translate-y-2 items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[11px] font-bold text-[#8F0B0B] opacity-0 shadow-lg transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-          <Expand className="h-3 w-3" />
-          <span>{UI_COPY[locale].projects.inspectPiece}</span>
-        </span>
+        <div className="pointer-events-none absolute inset-x-4 bottom-4 flex items-end justify-between gap-3 translate-y-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+          <span className="font-editorial italic text-sm text-white">
+            {asset.title[locale]}
+          </span>
+          <span className="shrink-0 text-[10px] font-bold tracking-[0.2em] text-white/90 uppercase">
+            {UI_COPY[locale].projects.inspectPiece}
+          </span>
+        </div>
       </div>
     </button>
   );
 }
 
-function ProjectMetaBlock({
+function EditorialMeta({
   project,
   locale,
   onOpenFirst,
-  compact = false,
+  wide = false,
 }: {
   project: ProjectItem;
   locale: Locale;
   onOpenFirst: () => void;
-  compact?: boolean;
+  wide?: boolean;
 }) {
   return (
-    <div className={compact ? "" : "flex flex-col justify-between"}>
-      <div>
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="rounded-full bg-[#AA1313]/10 px-3 py-1 text-[11px] font-bold tracking-[0.18em] text-[#8F0B0B] uppercase">
-            {project.number} · {project.role[locale]}
-          </span>
-        </div>
+    <div
+      className={
+        wide
+          ? "grid items-end gap-8 lg:grid-cols-12 lg:gap-12"
+          : "flex flex-col justify-center"
+      }
+    >
+      {/* Left title block */}
+      <div className={wide ? "lg:col-span-5" : ""}>
+        <p className="font-editorial italic text-sm text-[#990404]/75 sm:text-base">
+          {project.narrativeBridge[locale]}
+        </p>
 
-        <h3 className="mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-          <span className="font-brush text-[clamp(2.8rem,5.5vw,4.3rem)] font-bold leading-[0.9] text-[#990404]">
+        <h3 className="mt-4">
+          <span className="font-brush block text-[clamp(3.2rem,6vw,5.2rem)] font-bold leading-[0.86] text-[#990404]">
             {project.scriptTitle}
           </span>
-          <span className="font-sans-ui text-xl font-extrabold tracking-tight text-[#8F0B0B] sm:text-2xl">
+          <span className="font-sans-ui mt-2 block text-2xl font-extrabold tracking-tight text-[#8F0B0B] sm:text-3xl">
             {project.client}
           </span>
+          {project.subtitle && (
+            <span className="mt-1 block text-base font-medium tracking-wide text-[#7E2B2B] sm:text-lg">
+              {project.subtitle}
+            </span>
+          )}
         </h3>
+      </div>
 
-        {project.subtitle && (
-          <p className="mt-1 text-base font-medium tracking-wide text-[#7A2C2C] sm:text-lg">
-            {project.subtitle}
-          </p>
-        )}
-
-        <p className="font-editorial mt-5 text-[1.06rem] leading-[1.72] text-[#6B0A0A] sm:text-[1.14rem]">
+      {/* Right prose & clean typographic links */}
+      <div className={wide ? "lg:col-span-7" : "mt-7"}>
+        <p className="font-editorial text-[1.12rem] leading-[1.78] text-[#680909] sm:text-[1.2rem]">
           {project.summary[locale]}
         </p>
 
         {project.extended && (
-          <p className="font-editorial mt-4 text-[1.02rem] leading-[1.72] text-[#7A2C2C]">
+          <p className="font-editorial mt-4 text-[1.06rem] leading-[1.78] text-[#7E2B2B]">
             {project.extended[locale]}
           </p>
         )}
 
-        {/* Deliverable tags */}
-        <ul className="mt-5 flex flex-wrap gap-2">
-          {project.highlights[locale].map((item) => (
-            <li
-              key={item}
-              className="rounded-full border border-[#990404]/18 bg-[#FAF8F5] px-3 py-1 text-xs font-semibold text-[#6B0A0A]"
+        {/* Understated editorial highlights in plain italic prose */}
+        <p className="mt-5 text-xs font-semibold tracking-[0.12em] text-[#990404]/75 uppercase">
+          {project.highlights[locale].join("  ·  ")}
+        </p>
+
+        {/* Clean underlined editorial links (zero pills) */}
+        <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3">
+          {project.links.map((link) => (
+            <a
+              key={link.url}
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="editorial-link inline-flex items-center gap-2 text-sm font-bold tracking-wide text-[#990404]"
             >
-              {item}
-            </li>
+              <SocialIcon platform={link.platform} className="h-4 w-4" />
+              <span>{link.label}</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
           ))}
-        </ul>
-      </div>
 
-      {/* Social Links + Inspect CTA */}
-      <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-[#990404]/12 pt-5">
-        {project.links.map((link) => (
-          <a
-            key={link.url}
-            href={link.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 rounded-full border border-[#990404]/25 bg-white px-4 py-2 text-xs font-bold tracking-wide text-[#8F0B0B] transition-all hover:border-[#AA1313] hover:bg-[#AA1313] hover:text-white"
+          <button
+            type="button"
+            onClick={onOpenFirst}
+            className="editorial-link cursor-pointer gap-1.5 text-sm font-bold tracking-wide text-[#590A0A]"
           >
-            <SocialIcon platform={link.platform} className="h-3.5 w-3.5" />
-            <span>{link.label}</span>
-            <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </a>
-        ))}
-
-        <button
-          type="button"
-          onClick={onOpenFirst}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#AA1313] px-4 py-2 text-xs font-bold tracking-wide text-white transition-colors hover:bg-[#8F0B0B]"
-        >
-          <Expand className="h-3.5 w-3.5" />
-          <span>
-            {UI_COPY[locale].projects.openCaseStudy} ({project.assets.length})
-          </span>
-        </button>
+            <span>
+              {UI_COPY[locale].projects.openCaseStudy} ({project.assets.length})
+            </span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </button>
+        </div>
       </div>
     </div>
   );
 }
 
-function EditorialProjectSpread({
+function FullBleedProjectChapter({
   project,
   locale,
   onOpenLightbox,
@@ -168,16 +173,14 @@ function EditorialProjectSpread({
   locale: Locale;
   onOpenLightbox: (project: ProjectItem, assetIndex: number) => void;
 }) {
-  // Bespoke gallery grid layout matching her original portfolio spreads
   const renderGallery = () => {
     if (project.id === "project-3" || project.id === "project-7") {
-      // 5-piece mosaic (Project 3 Malbrough & Project 7 Guia Jota Jay)
       const isPortrait = project.id === "project-7";
       return (
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="sm:col-span-2 grid gap-4 sm:grid-cols-12">
             <div className="sm:col-span-7">
-              <CreativeCard
+              <GalleryPlate
                 asset={project.assets[0]}
                 locale={locale}
                 onClick={() => onOpenLightbox(project, 0)}
@@ -185,13 +188,13 @@ function EditorialProjectSpread({
               />
             </div>
             <div className="grid gap-4 sm:col-span-5">
-              <CreativeCard
+              <GalleryPlate
                 asset={project.assets[1]}
                 locale={locale}
                 onClick={() => onOpenLightbox(project, 1)}
                 aspectClass={isPortrait ? "aspect-[4/3]" : "aspect-[6/5]"}
               />
-              <CreativeCard
+              <GalleryPlate
                 asset={project.assets[2]}
                 locale={locale}
                 onClick={() => onOpenLightbox(project, 2)}
@@ -199,13 +202,13 @@ function EditorialProjectSpread({
               />
             </div>
           </div>
-          <CreativeCard
+          <GalleryPlate
             asset={project.assets[3]}
             locale={locale}
             onClick={() => onOpenLightbox(project, 3)}
             aspectClass={isPortrait ? "aspect-[4/5]" : "aspect-[6/5]"}
           />
-          <CreativeCard
+          <GalleryPlate
             asset={project.assets[4]}
             locale={locale}
             onClick={() => onOpenLightbox(project, 4)}
@@ -216,11 +219,10 @@ function EditorialProjectSpread({
     }
 
     if (project.id === "project-5") {
-      // 2x2 square grid (Tregre Financial)
       return (
         <div className="grid gap-4 sm:grid-cols-2">
           {project.assets.map((asset, idx) => (
-            <CreativeCard
+            <GalleryPlate
               key={asset.id}
               asset={asset}
               locale={locale}
@@ -232,7 +234,6 @@ function EditorialProjectSpread({
       );
     }
 
-    // 3-up horizontal gallery band (Projects 1, 2, 4, 6)
     const aspectClass =
       project.id === "project-1" || project.id === "project-6"
         ? "aspect-[4/5]"
@@ -241,9 +242,9 @@ function EditorialProjectSpread({
           : "aspect-[6/5]";
 
     return (
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
         {project.assets.map((asset, idx) => (
-          <CreativeCard
+          <GalleryPlate
             key={asset.id}
             asset={asset}
             locale={locale}
@@ -255,31 +256,32 @@ function EditorialProjectSpread({
     );
   };
 
+  /* Full-bleed split spreads (Projects 3, 5, 7) echoing her PDF splits */
   if (project.layout === "split-left" || project.layout === "split-right") {
     const galleryFirst = project.layout === "split-left";
     return (
       <motion.article
         id={project.id}
-        initial={{ opacity: 0, y: 28 }}
+        initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-80px" }}
-        transition={{ duration: 0.6 }}
-        className="project-anchor overflow-hidden rounded-[2rem] border border-[#990404]/15 bg-white shadow-[0_24px_60px_-28px_rgba(79,6,6,0.2)]"
+        transition={{ duration: 0.65 }}
+        className="project-anchor w-full"
       >
         <div className="grid lg:grid-cols-12">
           <div
-            className={`surface-crimson-deep bg-[#990404] p-5 sm:p-8 lg:col-span-7 ${
+            className={`surface-crimson-deep bg-[#990404] px-6 py-12 sm:px-10 sm:py-16 lg:col-span-7 lg:px-14 ${
               galleryFirst ? "lg:order-1" : "lg:order-2"
             }`}
           >
             {renderGallery()}
           </div>
           <div
-            className={`flex flex-col justify-center bg-white p-7 sm:p-10 lg:col-span-5 ${
+            className={`surface-white flex flex-col justify-center bg-white px-6 py-14 sm:px-10 sm:py-20 lg:col-span-5 lg:px-14 xl:px-16 ${
               galleryFirst ? "lg:order-2" : "lg:order-1"
             }`}
           >
-            <ProjectMetaBlock
+            <EditorialMeta
               project={project}
               locale={locale}
               onOpenFirst={() => onOpenLightbox(project, 0)}
@@ -290,35 +292,39 @@ function EditorialProjectSpread({
     );
   }
 
+  /* Full-bleed horizontal alternating bands (Projects 1, 2, 4, 6) */
   const galleryOnTop = project.layout === "top-gallery";
 
   return (
     <motion.article
       id={project.id}
-      initial={{ opacity: 0, y: 28 }}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.6 }}
-      className="project-anchor overflow-hidden rounded-[2rem] border border-[#990404]/15 bg-white shadow-[0_24px_60px_-28px_rgba(79,6,6,0.2)]"
+      transition={{ duration: 0.65 }}
+      className="project-anchor flex w-full flex-col"
     >
-      <div className="flex flex-col">
-        <div
-          className={`bg-white p-7 sm:p-10 lg:p-12 ${
-            galleryOnTop ? "order-2" : "order-1"
-          }`}
-        >
-          <ProjectMetaBlock
+      <div
+        className={`surface-white bg-white ${
+          galleryOnTop ? "order-2" : "order-1"
+        }`}
+      >
+        <div className="mx-auto max-w-[1380px] px-6 py-14 sm:px-10 sm:py-20 lg:px-14">
+          <EditorialMeta
             project={project}
             locale={locale}
             onOpenFirst={() => onOpenLightbox(project, 0)}
-            compact
+            wide
           />
         </div>
-        <div
-          className={`surface-crimson-deep bg-[#990404] p-5 sm:p-8 lg:p-10 ${
-            galleryOnTop ? "order-1" : "order-2"
-          }`}
-        >
+      </div>
+
+      <div
+        className={`surface-crimson-deep bg-[#990404] ${
+          galleryOnTop ? "order-1" : "order-2"
+        }`}
+      >
+        <div className="mx-auto max-w-[1380px] px-6 py-12 sm:px-10 sm:py-16 lg:px-14">
           {renderGallery()}
         </div>
       </div>
@@ -364,9 +370,9 @@ export function ProjectsShowcase({
   ];
 
   return (
-    <section id="projects" className="anchor-section surface-paper bg-[#FAF8F5]">
-      {/* Page 3 Tribute: Full-bleed Crimson Halftone Chapter Divider ("sample · projects") */}
-      <div className="surface-crimson relative overflow-hidden bg-[#AA1313] py-24 text-white sm:py-32">
+    <section id="projects" className="anchor-section surface-white bg-white">
+      {/* Page 3 Tribute: Full-bleed Crimson Halftone Chapter Interlude */}
+      <div className="surface-crimson relative overflow-hidden bg-[#AA1313] py-28 text-white sm:py-36">
         <div className="absolute inset-0 z-0">
           <HalftoneCanvas
             density={28}
@@ -375,15 +381,15 @@ export function ProjectsShowcase({
           />
         </div>
 
-        <div className="relative z-10 mx-auto max-w-5xl px-4 text-center sm:px-6">
+        <div className="relative z-10 mx-auto max-w-5xl px-6 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.65 }}
+            transition={{ duration: 0.7 }}
             className="inline-flex flex-col items-center"
           >
-            <div className="flex items-center gap-4 text-[clamp(1.6rem,4vw,3rem)] leading-none text-white/95">
+            <div className="flex items-center gap-4 text-[clamp(1.7rem,4vw,3.1rem)] leading-none text-white/95">
               <span className="font-editorial font-normal">
                 {copy.chapterSmall}
               </span>
@@ -392,24 +398,24 @@ export function ProjectsShowcase({
                 className="inline-block h-3.5 w-3.5 rounded-full bg-white sm:h-5 sm:w-5"
               />
             </div>
-            <h2 className="font-editorial italic -mt-1 text-[clamp(4.4rem,13vw,9.6rem)] font-medium leading-[0.88] tracking-tight text-white drop-shadow-[0_14px_28px_rgba(79,6,6,0.3)]">
+            <h2 className="font-editorial italic -mt-1 text-[clamp(4.6rem,14vw,10.5rem)] font-medium leading-[0.88] tracking-tight text-white drop-shadow-[0_14px_28px_rgba(79,6,6,0.3)]">
               {copy.chapterBig}
             </h2>
-            <p className="mt-7 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
-              {copy.chapterDesc}
-            </p>
           </motion.div>
         </div>
       </div>
 
-      {/* Interactive Filter + View Switcher Toolbar */}
-      <div className="sticky top-[4.6rem] z-30 border-b border-[#990404]/12 bg-[#FAF8F5]/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-          {/* Category pills */}
+      {/* Flat, borderless sticky typographic filter strip */}
+      <div className="sticky top-16 z-30 bg-[#FAF8F5]/95 backdrop-blur-md">
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-6 py-4 sm:px-10 lg:px-14">
           <div
             role="tablist"
-            aria-label={locale === "en" ? "Filter projects by category" : "Filtrar proyectos por categoría"}
-            className="flex flex-wrap items-center gap-1.5"
+            aria-label={
+              locale === "en"
+                ? "Filter projects by category"
+                : "Filtrar proyectos por categoría"
+            }
+            className="flex flex-wrap items-center gap-x-7 gap-y-2"
           >
             {categories.map((cat) => {
               const active = category === cat.id;
@@ -420,102 +426,98 @@ export function ProjectsShowcase({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setCategory(cat.id)}
-                  className={`relative cursor-pointer rounded-full px-3.5 py-2 text-xs font-bold tracking-wide transition-colors sm:px-4 ${
+                  className={`relative cursor-pointer py-1 text-xs font-bold tracking-[0.14em] uppercase transition-colors ${
                     active
-                      ? "text-white"
-                      : "text-[#6B0A0A] hover:bg-[#AA1313]/10 hover:text-[#AA1313]"
+                      ? "text-[#AA1313]"
+                      : "text-[#590A0A]/60 hover:text-[#AA1313]"
                   }`}
                 >
-                  {active && (
-                    <motion.span
-                      layoutId="category-pill"
-                      transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                      className="absolute inset-0 -z-10 rounded-full bg-[#AA1313]"
-                    />
-                  )}
                   <span>{cat.label}</span>
-                  <span
-                    className={`ml-1.5 text-[10px] ${
-                      active ? "text-white/80" : "text-[#8F0B0B]/60"
-                    }`}
-                  >
+                  <span className="ml-1.5 text-[10px] opacity-65">
                     0{cat.count}
                   </span>
+                  {active && (
+                    <motion.span
+                      layoutId="filter-underline"
+                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                      className="absolute inset-x-0 -bottom-0.5 h-[2px] bg-[#AA1313]"
+                    />
+                  )}
                 </button>
               );
             })}
           </div>
 
-          {/* View Mode toggle */}
+          {/* Simple typographic view switcher */}
           <div
             role="group"
-            aria-label={locale === "en" ? "Project view layout" : "Modo de vista de proyectos"}
-            className="flex items-center rounded-full border border-[#990404]/18 bg-white p-1"
+            aria-label={
+              locale === "en" ? "Project view layout" : "Modo de vista de proyectos"
+            }
+            className="flex items-center gap-5 text-xs font-bold tracking-[0.16em] uppercase"
           >
             <button
               type="button"
               onClick={() => setViewMode("editorial")}
               aria-pressed={viewMode === "editorial"}
-              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition-colors ${
+              className={`cursor-pointer pb-0.5 transition-colors ${
                 viewMode === "editorial"
-                  ? "bg-[#8F0B0B] text-white"
-                  : "text-[#6B0A0A] hover:text-[#AA1313]"
+                  ? "text-[#AA1313] underline underline-offset-4 decoration-2"
+                  : "text-[#590A0A]/50 hover:text-[#AA1313]"
               }`}
             >
-              <LayoutGrid className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">{copy.viewEditorial}</span>
+              {copy.viewEditorial}
             </button>
             <button
               type="button"
               onClick={() => setViewMode("index")}
               aria-pressed={viewMode === "index"}
-              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition-colors ${
+              className={`cursor-pointer pb-0.5 transition-colors ${
                 viewMode === "index"
-                  ? "bg-[#8F0B0B] text-white"
-                  : "text-[#6B0A0A] hover:text-[#AA1313]"
+                  ? "text-[#AA1313] underline underline-offset-4 decoration-2"
+                  : "text-[#590A0A]/50 hover:text-[#AA1313]"
               }`}
             >
-              <List className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">{copy.viewIndex}</span>
+              {copy.viewIndex}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Main Showcase Area */}
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
-        <AnimatePresence mode="wait">
-          {viewMode === "editorial" ? (
-            <motion.div
-              key={`editorial-${category}`}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.3 }}
-              className="space-y-12 sm:space-y-16"
-            >
-              {filtered.map((project) => (
-                <EditorialProjectSpread
-                  key={project.id}
-                  project={project}
-                  locale={locale}
-                  onOpenLightbox={onOpenLightbox}
-                />
-              ))}
-            </motion.div>
-          ) : (
-            <motion.div
-              key={`index-${category}`}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.3 }}
-              className="grid items-start gap-10 lg:grid-cols-12"
-            >
-              {/* Left: Interactive Archive Table */}
-              <div className="divide-y divide-[#990404]/15 border-y border-[#990404]/15 lg:col-span-7">
-                {filtered.map((project) => {
+      {/* Showcase body */}
+      <AnimatePresence mode="wait">
+        {viewMode === "editorial" ? (
+          <motion.div
+            key={`editorial-${category}`}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            {filtered.map((project) => (
+              <FullBleedProjectChapter
+                key={project.id}
+                project={project}
+                locale={locale}
+                onOpenLightbox={onOpenLightbox}
+              />
+            ))}
+          </motion.div>
+        ) : (
+          <motion.div
+            key={`index-${category}`}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="mx-auto max-w-[1380px] px-6 py-16 sm:px-10 sm:py-24 lg:px-14"
+          >
+            <div className="grid items-start gap-12 lg:grid-cols-12">
+              {/* Left: Clean tonal alternating index rows (zero border lines) */}
+              <div className="lg:col-span-7">
+                {filtered.map((project, idx) => {
                   const active = project.id === previewProject.id;
+                  const altBg = idx % 2 === 1 ? "bg-[#FAF8F5]" : "bg-white";
                   return (
                     <button
                       key={project.id}
@@ -523,27 +525,27 @@ export function ProjectsShowcase({
                       onMouseEnter={() => setHoveredIndexId(project.id)}
                       onFocus={() => setHoveredIndexId(project.id)}
                       onClick={() => onOpenLightbox(project, 0)}
-                      className={`group flex w-full cursor-pointer items-center justify-between gap-4 px-4 py-6 text-left transition-colors sm:px-6 ${
-                        active ? "bg-[#AA1313] text-white" : "hover:bg-white"
+                      className={`group flex w-full cursor-pointer items-center justify-between gap-4 px-6 py-7 text-left transition-colors ${
+                        active ? "bg-[#AA1313] text-white" : `${altBg} text-[#590A0A] hover:bg-[#F3EFE8]`
                       }`}
                     >
-                      <div className="flex items-baseline gap-4 sm:gap-6">
+                      <div className="flex items-baseline gap-5 sm:gap-7">
                         <span
-                          className={`text-xs font-bold tracking-widest ${
-                            active ? "text-white/75" : "text-[#8F0B0B]/60"
+                          className={`font-editorial italic text-lg ${
+                            active ? "text-white/75" : "text-[#990404]/55"
                           }`}
                         >
-                          {project.number}
+                          {project.roman}.
                         </span>
                         <div>
-                          <span className="font-editorial block text-xl font-bold sm:text-2xl">
+                          <span className="font-editorial block text-2xl font-bold sm:text-3xl">
                             {project.subtitle
                               ? `${project.client} · ${project.subtitle}`
                               : project.client}
                           </span>
                           <span
-                            className={`mt-1 block text-xs font-medium ${
-                              active ? "text-white/85" : "text-[#7A2C2C]"
+                            className={`mt-1 block text-xs font-medium tracking-wide ${
+                              active ? "text-white/85" : "text-[#7E2B2B]"
                             }`}
                           >
                             {project.role[locale]}
@@ -551,44 +553,33 @@ export function ProjectsShowcase({
                         </div>
                       </div>
 
-                      <div className="flex shrink-0 items-center gap-3">
-                        <span
-                          className={`hidden rounded-full px-3 py-1 text-[11px] font-bold sm:inline-block ${
-                            active
-                              ? "bg-white/20 text-white"
-                              : "bg-[#AA1313]/10 text-[#8F0B0B]"
-                          }`}
-                        >
+                      <div className="flex shrink-0 items-center gap-3 text-xs font-bold tracking-[0.14em] uppercase">
+                        <span className="hidden sm:inline">
                           {project.assets.length} {copy.piecesCount}
                         </span>
-                        <ArrowUpRight
-                          className={`h-5 w-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
-                            active ? "text-white" : "text-[#8F0B0B]"
-                          }`}
-                        />
+                        <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </div>
                     </button>
                   );
                 })}
               </div>
 
-              {/* Right: Live Sticky Editorial Preview Card */}
+              {/* Right: Sharp pinned artwork preview */}
               <div className="lg:sticky lg:top-36 lg:col-span-5">
-                <div className="overflow-hidden rounded-3xl border border-[#990404]/15 bg-white shadow-xl">
-                  <div className="surface-crimson-deep bg-[#990404] p-5">
-                    <AnimatePresence mode="wait">
-                      <motion.div
-                        key={previewProject.id}
-                        initial={{ opacity: 0, scale: 0.97 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0.97 }}
-                        transition={{ duration: 0.25 }}
-                        className="grid grid-cols-2 gap-3"
-                      >
+                <div className="surface-crimson-deep bg-[#990404] p-6 text-white">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={previewProject.id}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.25 }}
+                    >
+                      <div className="grid grid-cols-2 gap-3">
                         {previewProject.assets.slice(0, 2).map((asset) => (
                           <div
                             key={asset.id}
-                            className="aspect-[4/5] overflow-hidden rounded-xl bg-[#7A0909]"
+                            className="aspect-[4/5] overflow-hidden bg-[#7A0909]"
                           >
                             <img
                               src={asset.src}
@@ -600,31 +591,29 @@ export function ProjectsShowcase({
                             />
                           </div>
                         ))}
-                      </motion.div>
-                    </AnimatePresence>
-                  </div>
-                  <div className="p-6">
-                    <span className="font-brush text-3xl font-bold text-[#990404]">
-                      {previewProject.scriptTitle}
-                    </span>
-                    <p className="mt-2 text-sm leading-relaxed text-[#580B0B]">
-                      {previewProject.summary[locale]}
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => onOpenLightbox(previewProject, 0)}
-                      className="mt-5 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#AA1313] px-5 py-3 text-xs font-bold tracking-wider text-white uppercase transition-colors hover:bg-[#8F0B0B]"
-                    >
-                      <Expand className="h-4 w-4" />
-                      <span>{copy.openCaseStudy}</span>
-                    </button>
-                  </div>
+                      </div>
+                      <p className="font-brush mt-5 text-4xl font-bold text-white">
+                        {previewProject.scriptTitle}
+                      </p>
+                      <p className="font-editorial mt-2 text-sm leading-relaxed text-white/90">
+                        {previewProject.summary[locale]}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => onOpenLightbox(previewProject, 0)}
+                        className="editorial-link mt-5 cursor-pointer gap-1.5 text-xs font-bold tracking-[0.18em] text-white uppercase"
+                      >
+                        <span>{copy.openCaseStudy}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </button>
+                    </motion.div>
+                  </AnimatePresence>
                 </div>
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

@@ -14,3 +14,16 @@
   - Auditoria real en Playwright (`1440x900` y `390x844`, `@2x`, `colorScheme: light` y `dark`): 0 errores de consola, 0 IDs duplicados, 0 anclas rotas, 33/33 imagenes cargadas con `width`, `height` y `alt`, 0 desbordamiento horizontal (`1440/1440` y `390/390`), 4 fuentes Google cargadas (`Alex Brush`, `Caveat`, `Playfair Display`, `Plus Jakarta Sans`), cambio `EN -> ES` confirmado y capturas revisadas visualmente.
 - **Estado de despliegue:** Borrador local (no publicado; mantiene `noindex, nofollow` y `robots.txt` de borrador).
 - **Pendiente para siguiente paso:** Revision visual de Isaac y Juliana, confirmacion de nivel de verificacion y publicacion cuando decidan dominio (quitar `noindex` al pasar a produccion).
+
+## 2026-12-03 · Rediseño editorial continuo (v2 sin AI slop, sin líneas ni navbar redondeado)
+
+- **Agente:** Antigravity (Gemini)
+- **Que se cambio y por que:**
+  - Por pedido expreso de Isaac se elimino el estilo de plantilla SaaS / AI slop: fuera el navbar redondeado tipo capsula, fuera las lineas divisorias, fuera los bordes y cajas redondeadas, fuera el formulario de contacto en caja y fuera el mapa cuadriculado.
+  - Nuevo navbar plano de borde a borde (`Navbar.tsx`) con transicion transparente sobre rojo a papel crema `#FAF8F5` y enlaces tipograficos limpios con selector `EN / ES`.
+  - Portada editorial pura (`Hero.tsx`) centrada en el masthead cinetico `PoRtfolio` sobre trama halftone viva sin botones ni tarjetas encima.
+  - Nueva narrativa continua en cuatro actos: Prologo (`AboutSection.tsx`) con retrato recortado a sangre y banda carmesi sin cajas; Capitulo de scrollytelling fijo (`JourneySection.tsx`, reemplazando `PassportSection.tsx`) con fotografia editorial fija que hace crossfade suave entre Costa Rica, Madrid y Nueva Orleans; 7 proyectos como pliegos editoriales de ancho completo con puente narrativo capitulo a capitulo (`ProjectsShowcase.tsx`) y Lightbox de bordes rectos (`LightboxModal.tsx`); Epilogo fiel a la pagina 11 con contacto directo en tipografia limpia (`ContactSection.tsx`) y pie de pagina sin lineas con firma discreta de ECG (`Footer.tsx`).
+- **Evidencia de verificacion:**
+  - `npm run check`: aprobado (`tsc --noEmit`, `vite build` en 1.09s, `verify:static` con 30 activos, 0 guiones largos, 1 `<h1>`, logo oficial y enlace de ECG confirmados).
+  - Playwright (`1440x900` y `390x844`, `@2x`, `light` y `dark`): 0 errores de consola, 0 IDs duplicados, 0 anclas rotas, 36/36 imagenes cargadas sin errores, 0 desbordamiento horizontal, 4 fuentes cargadas, `EN -> ES` confirmado y capturas revisadas visualmente.
+- **Estado de despliegue:** Borrador local corriendo en `http://127.0.0.1:4173/`.

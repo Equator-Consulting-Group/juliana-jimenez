@@ -23,6 +23,7 @@ export interface CreativeAsset {
 export interface ProjectItem {
   id: string;
   number: string;
+  roman: string;
   scriptTitle: string;
   client: string;
   shortLabel: string;
@@ -31,6 +32,7 @@ export interface ProjectItem {
   cityId: "san-jose" | "new-orleans" | "madrid";
   year: string;
   layout: "top-info" | "top-gallery" | "split-left" | "split-right";
+  narrativeBridge: Record<Locale, string>;
   role: Record<Locale, string>;
   summary: Record<Locale, string>;
   extended?: Record<Locale, string>;
@@ -40,17 +42,19 @@ export interface ProjectItem {
   assets: CreativeAsset[];
 }
 
-export interface CityStop {
+export interface StoryChapter {
   id: "san-jose" | "madrid" | "new-orleans";
-  code: string;
-  city: string;
-  country: Record<Locale, string>;
-  coordinates: string;
-  chapter: Record<Locale, string>;
-  story: Record<Locale, string>;
+  chapterNum: string;
+  place: string;
+  sublabel: Record<Locale, string>;
+  headline: Record<Locale, string>;
+  body: Record<Locale, string>;
+  imageSrc: string;
+  imageWidth: number;
+  imageHeight: number;
+  imageAlt: Record<Locale, string>;
+  imageCaption: Record<Locale, string>;
   projectIds: string[];
-  mapX: number;
-  mapY: number;
 }
 
 export interface ImpactStat {
@@ -62,24 +66,12 @@ export interface ImpactStat {
   context: Record<Locale, string>;
 }
 
-export interface PillarItem {
-  id: string;
-  tag: Record<Locale, string>;
-  title: Record<Locale, string>;
-  body: Record<Locale, string>;
-  evidence: Record<Locale, string>;
-}
-
 export const CONTACT_INFO = {
   name: "Juliana Jimenez",
   email: "jjimenezzr@gmail.com",
   phoneDisplay: "(504) 409 - 8545",
   phoneHref: "tel:+15044098545",
   linkedin: "https://www.linkedin.com/in/juliana-jimenez-42b688267/",
-  graduation: {
-    en: "Loyola University New Orleans · Class of May 2027",
-    es: "Loyola University New Orleans · Graduación mayo 2027",
-  },
 };
 
 export const IMPACT_STATS: ImpactStat[] = [
@@ -92,8 +84,8 @@ export const IMPACT_STATS: ImpactStat[] = [
       es: "Asesores financieros",
     },
     context: {
-      en: "Marketing managed across Northwestern Mutual practices",
-      es: "Marketing gestionado en prácticas de Northwestern Mutual",
+      en: "Northwestern Mutual practices",
+      es: "Prácticas de Northwestern Mutual",
     },
   },
   {
@@ -102,12 +94,12 @@ export const IMPACT_STATS: ImpactStat[] = [
     prefix: "+",
     suffix: "%",
     label: {
-      en: "Online Sales Lift",
-      es: "Crecimiento en ventas online",
+      en: "Online Sales",
+      es: "Ventas online",
     },
     context: {
-      en: "Engagement and conversion growth across four brands",
-      es: "Crecimiento de interacción y ventas en cuatro marcas",
+      en: "Growth across four brands",
+      es: "Crecimiento en cuatro marcas",
     },
   },
   {
@@ -118,8 +110,8 @@ export const IMPACT_STATS: ImpactStat[] = [
       es: "Puntos de venta",
     },
     context: {
-      en: "Abre Aguas expansion in Costa Rica with +20% YoY growth",
-      es: "Expansión de Abre Aguas en Costa Rica con +20% anual",
+      en: "Abre Aguas in Costa Rica (+20% YoY)",
+      es: "Abre Aguas en Costa Rica (+20% anual)",
     },
   },
   {
@@ -127,121 +119,103 @@ export const IMPACT_STATS: ImpactStat[] = [
     numericTarget: 694,
     suffix: "K+",
     label: {
-      en: "Organic Video Views",
-      es: "Vistas orgánicas en video",
+      en: "Organic Views",
+      es: "Vistas orgánicas",
     },
     context: {
-      en: "Across featured Guia Jota Jay TikTok guides",
-      es: "Sumadas en los videos destacados de Guia Jota Jay",
+      en: "Featured Guia Jota Jay TikTok guides",
+      es: "En las guías destacadas de Guia Jota Jay",
     },
   },
 ];
 
-export const ABOUT_PILLARS: PillarItem[] = [
-  {
-    id: "strategy",
-    tag: { en: "01 · Strategy + Data", es: "01 · Estrategia + Datos" },
-    title: {
-      en: "Marketing backed by Finance",
-      es: "Marketing respaldado por Finanzas",
-    },
-    body: {
-      en: "Studying both Marketing and Finance at Loyola University New Orleans lets me connect creative storytelling directly to retail sell-through, online revenue growth, and brand positioning.",
-      es: "Estudiar Marketing y Finanzas en Loyola University New Orleans me permite conectar la narrativa creativa directamente con ventas en retail, crecimiento digital y posicionamiento de marca.",
-    },
-    evidence: {
-      en: "13+ financial advisors · +23% online sales · +20% YoY at Abre Aguas",
-      es: "13+ asesores financieros · +23% ventas online · +20% anual en Abre Aguas",
-    },
-  },
-  {
-    id: "cultures",
-    tag: { en: "02 · Bilingual Reach", es: "02 · Alcance bilingüe" },
-    title: {
-      en: "Built across three countries",
-      es: "Formada en tres países",
-    },
-    body: {
-      en: "From launching European-inspired swimwear in Costa Rica to studying a semester in Madrid and advising practices in New Orleans, I craft English and Spanish campaigns that feel native to every audience.",
-      es: "Desde lanzar trajes de baño de inspiración europea en Costa Rica hasta estudiar un semestre en Madrid y crear campañas en Nueva Orleans, diseño comunicación en inglés y español que conecta de forma natural.",
-    },
-    evidence: {
-      en: "Costa Rica · Spain · United States · Fluent EN / ES",
-      es: "Costa Rica · España · Estados Unidos · Bilingüe EN / ES",
-    },
-  },
-  {
-    id: "discipline",
-    tag: { en: "03 · Runner's Rhythm", es: "03 · Disciplina de corredora" },
-    title: {
-      en: "Patience, consistency, finish line",
-      es: "Paciencia, constancia y meta",
-    },
-    body: {
-      en: "Outside of studio work and classes, I am usually out running. Distance training taught me discipline, patience, and steady execution, the same qualities I bring to every brand calendar and campaign launch.",
-      es: "Fuera del trabajo y la universidad, suelo salir a correr. Ese deporte me enseñó disciplina, paciencia y constancia, las mismas cualidades que llevo a cada proyecto y lanzamiento.",
-    },
-    evidence: {
-      en: "Consistent publishing · Detail-focused production · Long-term brand building",
-      es: "Publicación constante · Producción cuidada · Construcción de marca a largo plazo",
-    },
-  },
-];
-
-export const PASSPORT_CITIES: CityStop[] = [
+export const STORY_CHAPTERS: StoryChapter[] = [
   {
     id: "san-jose",
-    code: "SJO",
-    city: "Costa Rica",
-    country: { en: "Home & Founder Market", es: "Origen y mercado propio" },
-    coordinates: "9.9281° N · 84.0907° W",
-    chapter: {
-      en: "Where Abre Aguas took root",
-      es: "Donde nació Abre Aguas",
+    chapterNum: "I",
+    place: "Costa Rica",
+    sublabel: {
+      en: "Where the first brand took shape",
+      es: "Donde nació la primera marca",
     },
-    story: {
-      en: "Built my own clothing label by bringing European-inspired coastal silhouettes to Costa Rica, growing to 6 retail locations and achieving 20% year-over-year expansion.",
-      es: "Creé mi propia marca de ropa introduciendo estilos de inspiración europea al mercado costarricense, expandiéndola a 6 puntos de venta con un crecimiento anual del 20%.",
+    headline: {
+      en: "Building Abre Aguas from scratch",
+      es: "Construir Abre Aguas desde cero",
+    },
+    body: {
+      en: "Juliana started by bringing European-inspired silhouettes to the Costa Rican coast. Designing the identity, directing every shoot, and speaking directly to customers carried Abre Aguas into 6 retail locations with 20% growth over last year.",
+      es: "Juliana empezó llevando siluetas de inspiración europea a la costa de Costa Rica. Diseñar la identidad, dirigir cada sesión y hablar directo con los clientes llevó a Abre Aguas a 6 puntos de venta con un 20% de crecimiento interanual.",
+    },
+    imageSrc: "/images/p1-abre-aguas-1.webp",
+    imageWidth: 726,
+    imageHeight: 909,
+    imageAlt: {
+      en: "Olbia Abre Aguas editorial newspaper held against blue sky",
+      es: "Periódico editorial Olbia de Abre Aguas sostenido frente al cielo azul",
+    },
+    imageCaption: {
+      en: "Abre Aguas · Olbia Editorial 2026",
+      es: "Abre Aguas · Edición editorial Olbia 2026",
     },
     projectIds: ["project-1"],
-    mapX: 23,
-    mapY: 70,
-  },
-  {
-    id: "new-orleans",
-    code: "MSY",
-    city: "New Orleans",
-    country: { en: "United States · Loyola '27", es: "Estados Unidos · Loyola '27" },
-    coordinates: "29.9511° N · 90.0715° W",
-    chapter: {
-      en: "Marketing, Finance & Advisory Strategy",
-      es: "Marketing, Finanzas y estrategia para asesores",
-    },
-    story: {
-      en: "Marketing and Finance student at Loyola University New Orleans. Managing social strategy for 13+ Northwestern Mutual advisors, producing Loyola Student Success videos, and reviewing local NOLA dining gems.",
-      es: "Estudiante de Marketing y Finanzas en Loyola University New Orleans. Gestiono marketing para más de 13 asesores de Northwestern Mutual, videos del Student Success Center y reseñas culinarias de Nueva Orleans.",
-    },
-    projectIds: ["project-2", "project-3", "project-4", "project-5", "project-6", "project-7"],
-    mapX: 43,
-    mapY: 42,
   },
   {
     id: "madrid",
-    code: "MAD",
-    city: "Madrid",
-    country: { en: "Spain · Study Abroad", es: "España · Semestre internacional" },
-    coordinates: "40.4168° N · 3.7038° W",
-    chapter: {
-      en: "European aesthetic & culinary lens",
-      es: "Mirada europea y narrativa gastronómica",
+    chapterNum: "II",
+    place: "Madrid, Spain",
+    sublabel: {
+      en: "A semester that sharpened the eye",
+      es: "Un semestre que afinó la mirada",
     },
-    story: {
-      en: "A semester studying in Madrid sharpened my visual references, inspired coastal editorial aesthetics, and sparked viral bilingual food guides including Leña Madrid (112.1K) and top sushi spots (74.3K).",
-      es: "Un semestre en Madrid afinó mis referencias visuales, inspiró la dirección editorial costera y dio origen a guías gastronómicas virales como Leña Madrid (112.1K) y sushi en Madrid (74.3K).",
+    headline: {
+      en: "Two languages, one instinct for taste",
+      es: "Dos idiomas y un mismo instinto visual",
     },
-    projectIds: ["project-1", "project-7"],
-    mapX: 80,
-    mapY: 30,
+    body: {
+      en: "Studying in Madrid brought European editorial references and culinary storytelling together. Moving effortlessly between English and Spanish shaped her eye for atmosphere, food photography, and short videos that reached over 112K viewers on Madrid dining alone.",
+      es: "Estudiar en Madrid reunió referencias editoriales europeas con narrativa gastronómica. Moverse con naturalidad entre inglés y español dio forma a su ojo para la atmósfera, la fotografía culinaria y videos que superaron las 112K vistas hablando de restaurantes en Madrid.",
+    },
+    imageSrc: "/images/p7-jotajay-lena.webp",
+    imageWidth: 362,
+    imageHeight: 466,
+    imageAlt: {
+      en: "Leña Madrid pretzel sliders featured on Guia Jota Jay",
+      es: "Mini hamburguesas de Leña Madrid en Guia Jota Jay",
+    },
+    imageCaption: {
+      en: "Guia Jota Jay · Leña Madrid (112.1K views)",
+      es: "Guia Jota Jay · Leña Madrid (112.1K vistas)",
+    },
+    projectIds: ["project-7", "project-1"],
+  },
+  {
+    id: "new-orleans",
+    chapterNum: "III",
+    place: "New Orleans",
+    sublabel: {
+      en: "Loyola University · Class of May 2027",
+      es: "Loyola University · Promoción mayo 2027",
+    },
+    headline: {
+      en: "Strategy grounded in finance and discipline",
+      es: "Estrategia apoyada en finanzas y constancia",
+    },
+    body: {
+      en: "In New Orleans, Marketing meets Finance. Managing campaigns for 13+ Northwestern Mutual advisors, hosting Loyola Student Success videos, and putting in miles running every week forged a steady, analytical rhythm behind every creative decision.",
+      es: "En Nueva Orleans, el Marketing se encuentra con las Finanzas. Gestionar campañas para más de 13 asesores de Northwestern Mutual, conducir videos del Loyola Student Success y sumar kilómetros corriendo cada semana moldearon un ritmo constante y analítico detrás de cada pieza.",
+    },
+    imageSrc: "/images/juliana-loyola.webp",
+    imageWidth: 927,
+    imageHeight: 1400,
+    imageAlt: {
+      en: "Juliana Jimenez on campus at Loyola University New Orleans",
+      es: "Juliana Jimenez en el campus de Loyola University New Orleans",
+    },
+    imageCaption: {
+      en: "Loyola University New Orleans · Marketing & Finance",
+      es: "Loyola University New Orleans · Marketing y Finanzas",
+    },
+    projectIds: ["project-2", "project-3", "project-4", "project-5", "project-6"],
   },
 ];
 
@@ -249,6 +223,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "project-1",
     number: "01",
+    roman: "I",
     scriptTitle: "project 1",
     client: "Abre Aguas",
     shortLabel: "Abre Aguas",
@@ -257,17 +232,21 @@ export const PROJECTS: ProjectItem[] = [
     cityId: "san-jose",
     year: "2026",
     layout: "top-info",
+    narrativeBridge: {
+      en: "Chapter I · It began with a brand of her own on the Costa Rican coast.",
+      es: "Capítulo I · Todo empezó con una marca propia en la costa de Costa Rica.",
+    },
     role: {
       en: "Founder · Brand Development · Creative Direction",
       es: "Fundadora · Desarrollo de marca · Dirección creativa",
     },
     summary: {
       en: "Building Abre Aguas, my own clothing brand, by introducing European-inspired styles to the Costa Rican market. Through brand development, marketing, and customer engagement, we have expanded to 6 retail locations and achieved 20% growth compared to last year.",
-      es: "Construí Abre Aguas, mi propia marca de ropa, introduciendo estilos de inspiración europea en el mercado de Costa Rica. A través de desarrollo de marca, marketing y relación con clientes, crecimos a 6 puntos de venta y logramos un 20% de crecimiento frente al año anterior.",
+      es: "Construí Abre Aguas, mi propia marca de ropa, introduciendo estilos de inspiración europea en el mercado costarricense. A través de desarrollo de marca, marketing y relación con clientes, crecimos a 6 puntos de venta y logramos un 20% de crecimiento frente al año anterior.",
     },
     highlights: {
-      en: ["6 retail locations in Costa Rica", "+20% year-over-year growth", "Canaan 2026 & Olbia editorial campaigns"],
-      es: ["6 puntos de venta en Costa Rica", "+20% de crecimiento interanual", "Campañas editoriales Canaan 2026 y Olbia"],
+      en: ["6 retail locations in Costa Rica", "+20% year-over-year growth", "Canaan 2026 & Olbia campaigns"],
+      es: ["6 puntos de venta en Costa Rica", "+20% de crecimiento anual", "Campañas Canaan 2026 y Olbia"],
     },
     deliverables: {
       en: ["Brand Identity", "Campaign Direction", "Social Storytelling", "Retail Expansion"],
@@ -319,6 +298,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "project-2",
     number: "02",
+    roman: "II",
     scriptTitle: "project 2",
     client: "Northwestern Mutual",
     shortLabel: "Sigma Wealth",
@@ -327,6 +307,10 @@ export const PROJECTS: ProjectItem[] = [
     cityId: "new-orleans",
     year: "2026",
     layout: "top-gallery",
+    narrativeBridge: {
+      en: "Chapter II · Then came a tougher challenge: making financial planning visual and human.",
+      es: "Capítulo II · Después vino un reto distinto: volver visual y cercano el mundo financiero.",
+    },
     role: {
       en: "Social Media Strategy · Visual Storytelling",
       es: "Estrategia de redes · Narrativa visual",
@@ -336,7 +320,7 @@ export const PROJECTS: ProjectItem[] = [
       es: "Desarrollo de contenido estratégico en redes y narrativa visual para simplificar conceptos financieros, fortalecer la identidad de marca y conectar con la audiencia mediante piezas coherentes.",
     },
     highlights: {
-      en: ["Visual metaphors for retirement & risk", "Cohesive deep-navy brand language", "Built for LinkedIn & Facebook engagement"],
+      en: ["Visual metaphors for retirement & risk", "Cohesive deep-navy brand language", "Built for LinkedIn & Facebook"],
       es: ["Metáforas visuales para retiro y riesgo", "Lenguaje visual coherente en azul marino", "Diseñado para LinkedIn y Facebook"],
     },
     deliverables: {
@@ -389,6 +373,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "project-3",
     number: "03",
+    roman: "III",
     scriptTitle: "project 3",
     client: "Northwestern Mutual",
     shortLabel: "Matthew Malbrough",
@@ -397,6 +382,10 @@ export const PROJECTS: ProjectItem[] = [
     cityId: "new-orleans",
     year: "2026",
     layout: "split-left",
+    narrativeBridge: {
+      en: "Chapter III · For Matthew Malbrough, trust started with a clear personal voice.",
+      es: "Capítulo III · Para Matthew Malbrough, la confianza empezó con una voz personal clara.",
+    },
     role: {
       en: "Personal Brand Content · Educational Carousels",
       es: "Contenido de marca personal · Carruseles educativos",
@@ -490,6 +479,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "project-4",
     number: "04",
+    roman: "IV",
     scriptTitle: "project 4",
     client: "Northwestern Mutual",
     shortLabel: "Matthew Berault",
@@ -498,6 +488,10 @@ export const PROJECTS: ProjectItem[] = [
     cityId: "new-orleans",
     year: "2026",
     layout: "top-info",
+    narrativeBridge: {
+      en: "Chapter IV · Every family plans for a different horizon, so each visual spoke in plain terms.",
+      es: "Capítulo IV · Cada familia planea un horizonte distinto, así que cada pieza habló en lenguaje llano.",
+    },
     role: {
       en: "Digital Content · Editorial Concept Design",
       es: "Contenido digital · Diseño de conceptos editoriales",
@@ -527,7 +521,10 @@ export const PROJECTS: ProjectItem[] = [
         src: "/images/p4-berault-3.webp",
         width: 758,
         height: 759,
-        title: { en: "A Strong Portfolio Isn't the Whole House", es: "Un portafolio es solo una parte de la casa" },
+        title: {
+          en: "A Strong Portfolio Isn't the Whole House",
+          es: "Un portafolio es solo una parte de la casa",
+        },
         alt: {
           en: "Cross-section house graphic showing Investments, Insurance, Cash Flow, Estate Plan, Tax Strategy, and Goals for Matthew Berault",
           es: "Corte arquitectónico de una casa mostrando Inversiones, Seguros, Flujo de caja, Plan patrimonial, Impuestos y Metas",
@@ -560,6 +557,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "project-5",
     number: "05",
+    roman: "V",
     scriptTitle: "project 5",
     client: "Northwestern Mutual",
     shortLabel: "Tregre Financial",
@@ -568,6 +566,10 @@ export const PROJECTS: ProjectItem[] = [
     cityId: "new-orleans",
     year: "2026",
     layout: "split-right",
+    narrativeBridge: {
+      en: "Chapter V · Listening closely to clinicians turned real pain points into clear campaigns.",
+      es: "Capítulo V · Escuchar de cerca a profesionales de la salud convirtió dudas reales en campañas claras.",
+    },
     role: {
       en: "Healthcare Audience Campaigns · Research & Design",
       es: "Campañas para sector salud · Investigación y diseño",
@@ -577,8 +579,8 @@ export const PROJECTS: ProjectItem[] = [
       es: "Desarrollo de campañas educativas para profesionales de la salud combinando investigación de audiencia, conocimiento del sector y narrativa creativa para responder a sus necesidades financieras específicas.",
     },
     highlights: {
-      en: ["Targeted to physicians, nurses & APPs", "PSLF & W-2 employer compliance education", "Cross-platform LinkedIn, Facebook & Instagram"],
-      es: ["Dirigido a médicos, enfermería y APPs", "Educación sobre PSLF y empleador en W-2", "Despliegue en LinkedIn, Facebook e Instagram"],
+      en: ["Targeted to physicians, nurses & APPs", "PSLF & W-2 employer compliance education", "LinkedIn, Facebook & Instagram"],
+      es: ["Dirigido a médicos, enfermería y APPs", "Educación sobre PSLF y empleador en W-2", "LinkedIn, Facebook e Instagram"],
     },
     deliverables: {
       en: ["Audience Research", "PSLF Educational Series", "Healthcare Storytelling", "Multi-Channel System"],
@@ -651,6 +653,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "project-6",
     number: "06",
+    roman: "VI",
     scriptTitle: "project 6",
     client: "Student Success Center",
     shortLabel: "Student Success",
@@ -659,6 +662,10 @@ export const PROJECTS: ProjectItem[] = [
     cityId: "new-orleans",
     year: "2026",
     layout: "top-gallery",
+    narrativeBridge: {
+      en: "Chapter VI · Back on campus, static layouts gave way to camera, timing, and student energy.",
+      es: "Capítulo VI · De vuelta en el campus, las gráficas dieron paso a la cámara y al ritmo estudiantil.",
+    },
     role: {
       en: "Short-Form Video · Campus Social Campaigns",
       es: "Video corto · Campañas universitarias",
@@ -668,8 +675,8 @@ export const PROJECTS: ProjectItem[] = [
       es: "Contenido digital dinámico, incluyendo videos cortos y campañas en redes sociales, para impulsar iniciativas del campus, destacar la vida estudiantil y elevar la participación.",
     },
     highlights: {
-      en: ["10.9K views on featured campus reel", "On-camera hosting & trend adaptation", "Instagram Reels & TikTok community growth"],
-      es: ["10.9K vistas en reel destacado del campus", "Conducción frente a cámara y tendencias", "Crecimiento en Instagram Reels y TikTok"],
+      en: ["10.9K views on pinned campus reel", "On-camera hosting & trend adaptation", "Instagram Reels & TikTok"],
+      es: ["10.9K vistas en reel fijado del campus", "Conducción frente a cámara", "Instagram Reels y TikTok"],
     },
     deliverables: {
       en: ["Short-Form Video", "Campus Campaigns", "On-Camera Storytelling", "Reels & TikTok Grid"],
@@ -729,6 +736,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "project-7",
     number: "07",
+    roman: "VII",
     scriptTitle: "project 7",
     client: "Guia Jota Jay",
     shortLabel: "Guia Jota Jay",
@@ -737,6 +745,10 @@ export const PROJECTS: ProjectItem[] = [
     cityId: "madrid",
     year: "2026",
     layout: "split-left",
+    narrativeBridge: {
+      en: "Chapter VII · And when the lens turned to food and travel, hundreds of thousands pulled up a chair.",
+      es: "Capítulo VII · Y cuando la cámara apuntó a la mesa y a los viajes, cientos de miles se sentaron a ver.",
+    },
     role: {
       en: "Creator · Food Photography · Lifestyle Marketing",
       es: "Creadora · Fotografía gastronómica · Marketing de estilo de vida",
@@ -750,8 +762,8 @@ export const PROJECTS: ProjectItem[] = [
       es: "Este proyecto me permite explorar marketing de estilo de vida, fotografía gastronómica y conexión auténtica con la audiencia.",
     },
     highlights: {
-      en: ["264.6K views on pinned CDMX travel guide", "148.7K views on NOLA Hidden Gem feature", "112.1K & 74.3K views on Madrid dining guides"],
-      es: ["264.6K vistas en guía fijada de CDMX", "148.7K vistas en reseña NOLA Hidden Gem", "112.1K y 74.3K vistas en guías de Madrid"],
+      en: ["264.6K views on pinned CDMX guide", "148.7K views on NOLA Hidden Gem", "112.1K & 74.3K views in Madrid"],
+      es: ["264.6K vistas en guía fijada de CDMX", "148.7K vistas en NOLA Hidden Gem", "112.1K y 74.3K vistas en Madrid"],
     },
     deliverables: {
       en: ["Food Photography", "Viral TikTok Guides", "Lifestyle Editing", "Audience Community"],
@@ -832,26 +844,20 @@ export const PROJECTS: ProjectItem[] = [
 export const UI_COPY = {
   en: {
     nav: {
-      about: "About",
-      passport: "Perspective",
-      projects: "Projects",
+      about: "Story",
+      journey: "Origins",
+      projects: "Selected Work",
       contact: "Contact",
     },
     hero: {
-      eyebrow: "Marketing · Finance · Visual Storytelling",
       byline: "by Juliana Jimenez",
       year: "2026",
-      subtitle:
-        "Where marketing meets storytelling. Turning strategy, data, and cultural perspective into brands people remember.",
-      ctaPrimary: "Explore Selected Work",
-      ctaSecondary: "Get in Touch",
-      pauseMotion: "Pause dots",
-      playMotion: "Animate dots",
-      scrollCue: "Scroll to open issue",
-      edition: "Issue 01 · New Orleans · Madrid · Costa Rica",
+      subtitle: "Where marketing meets storytelling.",
+      scrollCue: "Enter the story",
+      pauseMotion: "Pause motion",
+      playMotion: "Resume motion",
     },
     about: {
-      kicker: "Chapter 01 · Profile",
       headingMain: "about",
       headingItalic: "me",
       leftP1:
@@ -864,35 +870,30 @@ export const UI_COPY = {
         "Outside of work, I'm usually running. The sport has taught me discipline, patience, and focus, qualities I bring to every project.",
       rightP3:
         "Take a look around, and feel free to connect. I'm always open to new opportunities and challenges.",
-      pillarsLabel: "Click a perspective to inspect",
     },
-    passport: {
-      kicker: "Chapter 02 · Global Lens",
-      titleLead: "Three cities,",
-      titleItalic: "one creative voice",
-      subtitle:
-        "Select a stamp on the route to see how Costa Rica, New Orleans, and Madrid shape my work.",
-      linkedProjects: "Projects rooted here",
+    journey: {
+      eyebrow: "Three places behind the eye",
+      titleMain: "A path drawn across",
+      titleItalic: "three cities",
+      jumpToWork: "See the work from here",
     },
     projects: {
       chapterSmall: "sample",
       chapterBig: "projects",
-      chapterDesc: "Seven real campaigns across fashion retail, wealth advisory, campus media, and culinary storytelling.",
-      filterAll: "All Work",
-      filterBrand: "Brand & Fashion",
+      filterAll: "All Seven",
+      filterBrand: "Fashion & Retail",
       filterFinance: "Financial Advisory",
-      filterVideo: "Social & Video",
-      viewEditorial: "Editorial Spreads",
-      viewIndex: "Archive Index",
-      inspectPiece: "Inspect piece",
-      openCaseStudy: "Inspect Full Gallery",
+      filterVideo: "Video & Food",
+      viewEditorial: "Editorial",
+      viewIndex: "Index",
+      inspectPiece: "View full piece",
+      openCaseStudy: "Inspect gallery",
       piecesCount: "pieces",
       closeLightbox: "Close gallery",
       prevImage: "Previous piece",
       nextImage: "Next piece",
     },
     contact: {
-      kicker: "Chapter 04 · Inquiries",
       heading: "Let's Work Together",
       tagline: "Different Perspectives. Meaningful Impact.",
       p1: "As an international student with experience across the U.S., Spain, and Costa Rica, I bring a global perspective, a creative mindset, and an analytical approach to marketing.",
@@ -900,47 +901,31 @@ export const UI_COPY = {
       p3: "Let's create something meaningful together.",
       emailLabel: "Email Address",
       phoneLabel: "Phone Number",
-      copy: "Copy",
-      copied: "Copied",
-      composerTitle: "Start a conversation",
-      composerSubtitle: "Pick a topic to draft an instant email.",
-      topics: [
-        "Marketing / Brand Role",
-        "Social Media Strategy",
-        "Content & Video Campaign",
-        "Abre Aguas Collaboration",
-      ],
-      notePlaceholder: "Add a short note or timeline (optional)...",
-      sendDraft: "Open Email Draft",
-      campusCaption: "Loyola University New Orleans · Graduating May 2027",
+      copyHint: "Copy",
+      copiedHint: "Copied",
+      writeDirectly: "Write a note",
     },
     footer: {
-      tagline: "Creative Marketing & Brand Storytelling · 2026",
+      tagline: "New Orleans · Madrid · Costa Rica",
       craftedBy: "Crafted by",
     },
   },
   es: {
     nav: {
-      about: "Sobre mí",
-      passport: "Perspectiva",
+      about: "Historia",
+      journey: "Origen",
       projects: "Proyectos",
       contact: "Contacto",
     },
     hero: {
-      eyebrow: "Marketing · Finanzas · Narrativa Visual",
       byline: "by Juliana Jimenez",
       year: "2026",
-      subtitle:
-        "Donde el marketing se une con el storytelling. Convirtiendo estrategia, datos y mirada internacional en marcas memorables.",
-      ctaPrimary: "Explorar proyectos",
-      ctaSecondary: "Conversemos",
+      subtitle: "Donde el marketing se une con el storytelling.",
+      scrollCue: "Entrar a la historia",
       pauseMotion: "Pausar trama",
-      playMotion: "Animar trama",
-      scrollCue: "Desliza para abrir la edición",
-      edition: "Edición 01 · Nueva Orleans · Madrid · Costa Rica",
+      playMotion: "Reanudar trama",
     },
     about: {
-      kicker: "Capítulo 01 · Perfil",
       headingMain: "sobre",
       headingItalic: "mí",
       leftP1:
@@ -953,35 +938,30 @@ export const UI_COPY = {
         "Fuera del trabajo, suelo estar corriendo. Este deporte me ha enseñado disciplina, paciencia y enfoque, cualidades que llevo a cada proyecto.",
       rightP3:
         "Recorre el portafolio y escríbeme con total confianza. Siempre estoy abierta a nuevas oportunidades y retos.",
-      pillarsLabel: "Haz clic en un enfoque para explorar",
     },
-    passport: {
-      kicker: "Capítulo 02 · Mirada global",
-      titleLead: "Tres ciudades,",
-      titleItalic: "una sola voz creativa",
-      subtitle:
-        "Elige un sello en la ruta para ver cómo Costa Rica, Nueva Orleans y Madrid nutren cada campaña.",
-      linkedProjects: "Proyectos nacidos aquí",
+    journey: {
+      eyebrow: "Tres lugares detrás de su mirada",
+      titleMain: "Un recorrido trazado en",
+      titleItalic: "tres ciudades",
+      jumpToWork: "Ver proyectos de esta etapa",
     },
     projects: {
       chapterSmall: "proyectos",
       chapterBig: "selectos",
-      chapterDesc: "Siete proyectos reales en moda y retail, asesoría financiera, video universitario y gastronomía.",
-      filterAll: "Todos",
-      filterBrand: "Marca y Moda",
+      filterAll: "Los siete",
+      filterBrand: "Moda y Retail",
       filterFinance: "Asesoría Financiera",
-      filterVideo: "Redes y Video",
-      viewEditorial: "Formato Editorial",
-      viewIndex: "Índice Interactivo",
-      inspectPiece: "Ver pieza",
-      openCaseStudy: "Abrir galería completa",
+      filterVideo: "Video y Gastronomía",
+      viewEditorial: "Editorial",
+      viewIndex: "Índice",
+      inspectPiece: "Ver pieza completa",
+      openCaseStudy: "Abrir galería",
       piecesCount: "piezas",
       closeLightbox: "Cerrar galería",
       prevImage: "Pieza anterior",
       nextImage: "Siguiente pieza",
     },
     contact: {
-      kicker: "Capítulo 04 · Contacto",
       heading: "Trabajemos Juntos",
       tagline: "Perspectivas distintas. Impacto real.",
       p1: "Como estudiante internacional con experiencia en Estados Unidos, España y Costa Rica, aporto una perspectiva global, mentalidad creativa y rigor analítico al marketing.",
@@ -989,22 +969,12 @@ export const UI_COPY = {
       p3: "Creemos algo con sentido juntos.",
       emailLabel: "Correo electrónico",
       phoneLabel: "Teléfono",
-      copy: "Copiar",
-      copied: "Copiado",
-      composerTitle: "Inicia una conversación",
-      composerSubtitle: "Elige un tema para abrir un correo listo.",
-      topics: [
-        "Oportunidad en Marketing / Marca",
-        "Estrategia de Redes Sociales",
-        "Campaña de Contenido y Video",
-        "Colaboración con Abre Aguas",
-      ],
-      notePlaceholder: "Agrega una nota breve o fecha tentativa (opcional)...",
-      sendDraft: "Abrir borrador de correo",
-      campusCaption: "Loyola University New Orleans · Graduación mayo 2027",
+      copyHint: "Copiar",
+      copiedHint: "Copiado",
+      writeDirectly: "Escribir correo",
     },
     footer: {
-      tagline: "Marketing Creativo y Storytelling de Marca · 2026",
+      tagline: "Nueva Orleans · Madrid · Costa Rica",
       craftedBy: "Hecho por",
     },
   },

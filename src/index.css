@@ -6,15 +6,14 @@
   --crimson-deep: #990404;
   --crimson-frame: #8f0b0b;
   --crimson-dark: #4f0606;
-  --crimson-night: #2d0404;
+  --crimson-night: #280404;
   --blush: #ca7e7e;
-  --blush-soft: #f5e6e6;
   --paper: #faf8f5;
   --paper-pure: #ffffff;
-  --linen: #ece7df;
-  --ink-crimson: #8f0b0b;
-  --ink-body: #580b0b;
-  --ink-muted: #7a2c2c;
+  --paper-warm: #f3efe8;
+  --ink-crimson: #990404;
+  --ink-body: #590a0a;
+  --ink-muted: #7e2b2b;
   --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-script: "Caveat", cursive;
@@ -46,7 +45,7 @@ body {
 }
 
 .surface-crimson-deep {
-  background-color: var(--crimson-frame);
+  background-color: var(--crimson-deep);
   color: #ffffff;
 }
 
@@ -81,64 +80,79 @@ body {
   font-family: var(--font-calligraphy);
 }
 
-/* Editorial anchor offsets for fixed navigation bar & sticky project filter */
+/* Scroll offsets for fixed flat header and sticky archive strip */
 .anchor-section {
-  scroll-margin-top: 5.5rem;
+  scroll-margin-top: 4.5rem;
 }
 
 .project-anchor {
-  scroll-margin-top: 9.5rem;
+  scroll-margin-top: 7.5rem;
 }
 
-/* Subtle static halftone fallback pattern for print / decorative accents */
+/* Subtle static halftone fallback texture */
 .halftone-subtle {
-  background-image: radial-gradient(circle, rgba(112, 6, 6, 0.34) 2.2px, transparent 2.4px);
+  background-image: radial-gradient(circle, rgba(110, 5, 5, 0.34) 2.2px, transparent 2.4px);
   background-size: 16px 16px;
 }
 
-.halftone-paper {
-  background-image: radial-gradient(circle, rgba(153, 4, 4, 0.08) 1.25px, transparent 1.4px);
-  background-size: 18px 18px;
-}
-
-/* Crisp accessible focus indicators */
+/* Accessible crisp focus indicators without rounded bloat */
 :focus-visible {
   outline: 2px solid #ffffff;
-  outline-offset: 3px;
+  outline-offset: 4px;
   box-shadow: 0 0 0 4px #8f0b0b;
 }
 
 .surface-paper :focus-visible,
 .surface-white :focus-visible {
   outline: 2px solid #8f0b0b;
-  outline-offset: 3px;
-  box-shadow: 0 0 0 4px rgba(170, 19, 19, 0.2);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px rgba(170, 19, 19, 0.18);
 }
 
-/* Subtle tactile card hover without layout shifts */
-.editorial-frame {
+/* Sharp gallery image elevation on hover */
+.gallery-plate {
   transition:
-    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .editorial-frame:hover {
-    transform: translateY(-6px) scale(1.012);
-    box-shadow: 0 24px 48px -18px rgba(45, 4, 4, 0.48);
+  .gallery-plate:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 28px 50px -22px rgba(24, 2, 2, 0.62);
   }
 }
 
-/* Editorial hairline divider */
-.hairline-crimson {
-  border-color: rgba(153, 4, 4, 0.16);
+/* Editorial link underline draw: invisible at rest, draws cleanly on hover */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
 }
 
-.hairline-white {
-  border-color: rgba(255, 255, 255, 0.2);
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease;
 }
 
-/* Selection styling matching Juliana's palette */
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* Selection styling matching Juliana's crimson ink */
 ::selection {
   background-color: #aa1313;
   color: #ffffff;

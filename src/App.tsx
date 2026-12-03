@@ -3,7 +3,7 @@ import { MotionConfig } from "motion/react";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
 import { AboutSection } from "./components/AboutSection";
-import { PassportSection } from "./components/PassportSection";
+import { JourneySection } from "./components/JourneySection";
 import { ProjectsShowcase } from "./components/ProjectsShowcase";
 import { ContactSection } from "./components/ContactSection";
 import { Footer } from "./components/Footer";
@@ -46,12 +46,12 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#FAF8F5] text-[#580B0B]">
+      <div className="min-h-screen bg-[#FAF8F5] text-[#590A0A]">
         <Navbar locale={locale} onLocaleChange={setLocale} />
         <main>
-          <Hero locale={locale} onQuickJumpProject={handleJumpToProject} />
+          <Hero locale={locale} />
           <AboutSection locale={locale} />
-          <PassportSection
+          <JourneySection
             locale={locale}
             onSelectProject={handleJumpToProject}
           />
