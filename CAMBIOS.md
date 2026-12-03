@@ -1,0 +1,16 @@
+# Registro de cambios
+
+## 2026-12-03 · Creacion inicial del portafolio interactivo de Juliana Jimenez
+
+- **Agente:** Antigravity (Gemini)
+- **Clasificacion de verificacion:** `nivel_requerido = 3`, `nivel_actual = 2` (registrado en `~/.claude/verificacion/registro.tsv` y propagado a `VERIFICACION.md`, pendiente de confirmacion de Isaac).
+- **Que se construyo y por que:**
+  - Sitio web interactivo en React 19, TypeScript, Tailwind CSS v4 y Motion (`motion/react`), basado fielmente en la paleta (`#AA1313`, `#990404`, `#FAF8F5`, `#FFFFFF`), tipografia editorial mixta y piezas reales de `~/Downloads/by Juliana Jimenez.pdf`.
+  - Se extrajeron y optimizaron a WebP los 29 recursos graficos reales del PDF (incluyendo composicion de retrato recortado con canal alfa `juliana-cutout.webp`, retrato completo en Loyola y las 26 piezas de sus 7 proyectos) junto con las 12 URLs reales embebidas en el PDF.
+  - Se incorporaron interacciones de nivel estudio: trama halftone viva en `<canvas>` sensible al cursor con control de pausa accesible (WCAG 2.2.2), portada tipografica cinetica `PoRtfolio`, interruptor bilingue completo `EN / ES`, explorador interactivo de 3 lentes en About Me con contadores animados, mapa de ruta interactivo `Costa Rica · New Orleans · Madrid`, selector de proyectos en modo Editorial o Indice Interactivo, inspector lightbox a pantalla completa con navegacion por teclado y compositor rapido de correo con copia en un clic.
+  - Se anadio al pie de pagina el credito discreto de ECG usando el logotipo oficial sin alterar (`public/brand/ecg-logo-una-tinta-crema.svg`) con enlace a `https://equatorcg.com`.
+- **Evidencia de verificacion:**
+  - `npm run check` (`tsc --noEmit && vite build && node scripts/verificar.mjs`): aprobado (0 errores TS, bundle compilado en 876ms, 30 activos verificados, 0 guiones largos, 1 `<h1>`, logo oficial y enlace de ECG confirmados).
+  - Auditoria real en Playwright (`1440x900` y `390x844`, `@2x`, `colorScheme: light` y `dark`): 0 errores de consola, 0 IDs duplicados, 0 anclas rotas, 33/33 imagenes cargadas con `width`, `height` y `alt`, 0 desbordamiento horizontal (`1440/1440` y `390/390`), 4 fuentes Google cargadas (`Alex Brush`, `Caveat`, `Playfair Display`, `Plus Jakarta Sans`), cambio `EN -> ES` confirmado y capturas revisadas visualmente.
+- **Estado de despliegue:** Borrador local (no publicado; mantiene `noindex, nofollow` y `robots.txt` de borrador).
+- **Pendiente para siguiente paso:** Revision visual de Isaac y Juliana, confirmacion de nivel de verificacion y publicacion cuando decidan dominio (quitar `noindex` al pasar a produccion).

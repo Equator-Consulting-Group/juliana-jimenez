@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --crimson: #aa1313;
+  --crimson-deep: #990404;
+  --crimson-frame: #8f0b0b;
+  --crimson-dark: #4f0606;
+  --crimson-night: #2d0404;
+  --blush: #ca7e7e;
+  --blush-soft: #f5e6e6;
+  --paper: #faf8f5;
+  --paper-pure: #ffffff;
+  --linen: #ece7df;
+  --ink-crimson: #8f0b0b;
+  --ink-body: #580b0b;
+  --ink-muted: #7a2c2c;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-script: "Caveat", cursive;
+  --font-calligraphy: "Alex Brush", cursive;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--paper);
+  color: var(--ink-body);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Explicit surface-locked tokens so dark OS schemes never invert inks */
+.surface-crimson {
+  background-color: var(--crimson);
+  color: #ffffff;
+}
+
+.surface-crimson-deep {
+  background-color: var(--crimson-frame);
+  color: #ffffff;
+}
+
+.surface-crimson-night {
+  background-color: var(--crimson-night);
+  color: #faf4f2;
+}
+
+.surface-paper {
+  background-color: var(--paper);
+  color: var(--ink-body);
+}
+
+.surface-white {
+  background-color: var(--paper-pure);
+  color: var(--ink-body);
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-sans-ui {
+  font-family: var(--font-sans);
+}
+
+.font-brush {
+  font-family: var(--font-script);
+}
+
+.font-calligraphy {
+  font-family: var(--font-calligraphy);
+}
+
+/* Editorial anchor offsets for fixed navigation bar & sticky project filter */
+.anchor-section {
+  scroll-margin-top: 5.5rem;
+}
+
+.project-anchor {
+  scroll-margin-top: 9.5rem;
+}
+
+/* Subtle static halftone fallback pattern for print / decorative accents */
+.halftone-subtle {
+  background-image: radial-gradient(circle, rgba(112, 6, 6, 0.34) 2.2px, transparent 2.4px);
+  background-size: 16px 16px;
+}
+
+.halftone-paper {
+  background-image: radial-gradient(circle, rgba(153, 4, 4, 0.08) 1.25px, transparent 1.4px);
+  background-size: 18px 18px;
+}
+
+/* Crisp accessible focus indicators */
+:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px #8f0b0b;
+}
+
+.surface-paper :focus-visible,
+.surface-white :focus-visible {
+  outline: 2px solid #8f0b0b;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px rgba(170, 19, 19, 0.2);
+}
+
+/* Subtle tactile card hover without layout shifts */
+.editorial-frame {
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .editorial-frame:hover {
+    transform: translateY(-6px) scale(1.012);
+    box-shadow: 0 24px 48px -18px rgba(45, 4, 4, 0.48);
+  }
+}
+
+/* Editorial hairline divider */
+.hairline-crimson {
+  border-color: rgba(153, 4, 4, 0.16);
+}
+
+.hairline-white {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Selection styling matching Juliana's palette */
+::selection {
+  background-color: #aa1313;
+  color: #ffffff;
+}
+
+.surface-crimson ::selection,
+.surface-crimson-deep ::selection,
+.surface-crimson-night ::selection {
+  background-color: #ffffff;
+  color: #8f0b0b;
+}
