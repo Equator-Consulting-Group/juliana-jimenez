@@ -27,3 +27,13 @@
   - `npm run check`: aprobado (`tsc --noEmit`, `vite build` en 1.09s, `verify:static` con 30 activos, 0 guiones largos, 1 `<h1>`, logo oficial y enlace de ECG confirmados).
   - Playwright (`1440x900` y `390x844`, `@2x`, `light` y `dark`): 0 errores de consola, 0 IDs duplicados, 0 anclas rotas, 36/36 imagenes cargadas sin errores, 0 desbordamiento horizontal, 4 fuentes cargadas, `EN -> ES` confirmado y capturas revisadas visualmente.
 - **Estado de despliegue:** Borrador local corriendo en `http://127.0.0.1:4173/`.
+
+## 2026-12-03 · Publicacion en GitHub Pages de Equator Consulting Group
+
+- **Agente:** Antigravity (Gemini)
+- **Que se cambio y por que:**
+  - Se configuraron rutas relativas (`base: "./"` en `vite.config.ts` y rutas relativas para `images/*`, `brand/*` y `favicon.svg`) para que el sitio funcione tanto en raiz como en subruta de GitHub Pages.
+  - Se creo el repositorio publico `Equator-Consulting-Group/juliana-jimenez` con flujo automatizado `.github/workflows/deploy.yml` que corre `npm run check` antes de desplegar en GitHub Pages.
+- **Estado de despliegue:** En vivo en `https://equator-consulting-group.github.io/juliana-jimenez/` (`https_enforced: true`, mantiene `noindex, nofollow` mientras sea enlace de entrega directa).
+- **Como volver atras:** `git revert` sobre `main` dispara automaticamente un redespliegue limpio, o desactivar GitHub Pages en Settings -> Pages del repositorio `Equator-Consulting-Group/juliana-jimenez`.
+- **Pendiente:** Confirmacion de Isaac si desea subir `nivel_actual` a 3 en `~/.claude/verificacion/registro.tsv` ahora que el CI corre en `main`, y quitar `noindex` cuando Juliana quiera que Google lo indexe.
