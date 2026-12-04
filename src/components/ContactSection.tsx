@@ -36,7 +36,7 @@ export function ContactSection({ locale }: ContactSectionProps) {
         {/* Left: Uncluttered full-bleed Loyola portrait */}
         <div className="relative min-h-[460px] overflow-hidden bg-[#280404] lg:col-span-5 lg:min-h-full">
           <img
-            src="/images/juliana-loyola.webp"
+            src="images/juliana-loyola.webp"
             width={927}
             height={1400}
             alt="Juliana Jimenez standing outside Marquette Hall at Loyola University New Orleans"

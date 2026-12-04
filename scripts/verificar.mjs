@@ -48,19 +48,19 @@ for (const file of srcFiles) {
   }
 }
 
-// 3. Verify all /images/* and /brand/* references exist in public/ and dist/
+// 3. Verify all images/* and brand/* references exist in public/ and dist/
 const assetRefs = new Set();
 for (const file of srcFiles) {
   const content = fs.readFileSync(file, "utf8");
-  const matches = content.matchAll(/["'](\/(?:images|brand)\/[^"']+)["']/g);
+  const matches = content.matchAll(/["']\/?((?:images|brand)\/[^"']+)["']/g);
   for (const m of matches) {
     assetRefs.add(m[1]);
   }
 }
 
 for (const ref of assetRefs) {
-  const pubPath = path.join(root, "public", ref.slice(1));
-  const distPath = path.join(root, "dist", ref.slice(1));
+  const pubPath = path.join(root, "public", ref);
+  const distPath = path.join(root, "dist", ref);
   if (!fs.existsSync(pubPath)) errors.push(`Missing public asset: ${ref}`);
   if (!fs.existsSync(distPath)) errors.push(`Missing built dist asset: ${ref}`);
 }

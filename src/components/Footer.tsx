@@ -58,7 +58,7 @@ export function Footer({ locale }: FooterProps) {
           >
             <span>{copy.craftedBy}</span>
             <img
-              src="/brand/ecg-logo-una-tinta-crema.svg"
+              src="brand/ecg-logo-una-tinta-crema.svg"
               width={92}
               height={22}
               alt="Equator Consulting Group"

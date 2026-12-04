@@ -80,7 +80,7 @@ export function AboutSection({ locale }: AboutSectionProps) {
       {/* Editorial magazine spread */}
       <div ref={spreadRef} className="relative overflow-hidden">
         <img
-          src="/images/about-backdrop.webp"
+          src="images/about-backdrop.webp"
           width={1600}
           height={1059}
           alt=""
@@ -133,7 +133,7 @@ export function AboutSection({ locale }: AboutSectionProps) {
                 className="relative z-10 -mb-6 w-full max-w-[360px] sm:max-w-[420px]"
               >
                 <img
-                  src="/images/juliana-cutout.webp"
+                  src="images/juliana-cutout.webp"
                   width={1002}
                   height={1318}
                   alt="Portrait of Juliana Jimenez wearing a cream linen blazer"

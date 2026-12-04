@@ -146,7 +146,7 @@ export const STORY_CHAPTERS: StoryChapter[] = [
       en: "Juliana started by bringing European-inspired silhouettes to the Costa Rican coast. Designing the identity, directing every shoot, and speaking directly to customers carried Abre Aguas into 6 retail locations with 20% growth over last year.",
       es: "Juliana empezó llevando siluetas de inspiración europea a la costa de Costa Rica. Diseñar la identidad, dirigir cada sesión y hablar directo con los clientes llevó a Abre Aguas a 6 puntos de venta con un 20% de crecimiento interanual.",
     },
-    imageSrc: "/images/p1-abre-aguas-1.webp",
+    imageSrc: "images/p1-abre-aguas-1.webp",
     imageWidth: 726,
     imageHeight: 909,
     imageAlt: {
@@ -175,7 +175,7 @@ export const STORY_CHAPTERS: StoryChapter[] = [
       en: "Studying in Madrid brought European editorial references and culinary storytelling together. Moving effortlessly between English and Spanish shaped her eye for atmosphere, food photography, and short videos that reached over 112K viewers on Madrid dining alone.",
       es: "Estudiar en Madrid reunió referencias editoriales europeas con narrativa gastronómica. Moverse con naturalidad entre inglés y español dio forma a su ojo para la atmósfera, la fotografía culinaria y videos que superaron las 112K vistas hablando de restaurantes en Madrid.",
     },
-    imageSrc: "/images/p7-jotajay-lena.webp",
+    imageSrc: "images/p7-jotajay-lena.webp",
     imageWidth: 362,
     imageHeight: 466,
     imageAlt: {
@@ -204,7 +204,7 @@ export const STORY_CHAPTERS: StoryChapter[] = [
       en: "In New Orleans, Marketing meets Finance. Managing campaigns for 13+ Northwestern Mutual advisors, hosting Loyola Student Success videos, and putting in miles running every week forged a steady, analytical rhythm behind every creative decision.",
       es: "En Nueva Orleans, el Marketing se encuentra con las Finanzas. Gestionar campañas para más de 13 asesores de Northwestern Mutual, conducir videos del Loyola Student Success y sumar kilómetros corriendo cada semana moldearon un ritmo constante y analítico detrás de cada pieza.",
     },
-    imageSrc: "/images/juliana-loyola.webp",
+    imageSrc: "images/juliana-loyola.webp",
     imageWidth: 927,
     imageHeight: 1400,
     imageAlt: {
@@ -262,7 +262,7 @@ export const PROJECTS: ProjectItem[] = [
     assets: [
       {
         id: "p1-1",
-        src: "/images/p1-abre-aguas-1.webp",
+        src: "images/p1-abre-aguas-1.webp",
         width: 726,
         height: 909,
         title: { en: "Olbia Editorial Newspaper", es: "Edición editorial Olbia" },
@@ -273,7 +273,7 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         id: "p1-2",
-        src: "/images/p1-abre-aguas-2.webp",
+        src: "images/p1-abre-aguas-2.webp",
         width: 645,
         height: 805,
         title: { en: "Las Básicas de Canaan", es: "Las Básicas de Canaan" },
@@ -284,7 +284,7 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         id: "p1-3",
-        src: "/images/p1-abre-aguas-3.webp",
+        src: "images/p1-abre-aguas-3.webp",
         width: 715,
         height: 895,
         title: { en: "Nueva Colección Canaan 2026", es: "Nueva Colección Canaan 2026" },
@@ -337,7 +337,7 @@ export const PROJECTS: ProjectItem[] = [
     assets: [
       {
         id: "p2-1",
-        src: "/images/p2-sigma-1.webp",
+        src: "images/p2-sigma-1.webp",
         width: 813,
         height: 676,
         title: { en: "The Retirement Puzzle", es: "El rompecabezas del retiro" },
@@ -348,7 +348,7 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         id: "p2-2",
-        src: "/images/p2-sigma-2.webp",
+        src: "images/p2-sigma-2.webp",
         width: 848,
         height: 714,
         title: { en: "The Financial Plan Iceberg", es: "El iceberg del plan financiero" },
@@ -359,7 +359,7 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         id: "p2-3",
-        src: "/images/p2-sigma-3.webp",
+        src: "images/p2-sigma-3.webp",
         width: 850,
         height: 712,
         title: { en: "High Income vs. Financial Risk", es: "Altos ingresos y riesgo financiero" },
@@ -421,7 +421,7 @@ export const PROJECTS: ProjectItem[] = [
     assets: [
       {
         id: "p3-1",
-        src: "/images/p3-malbrough-1.webp",
+        src: "images/p3-malbrough-1.webp",
         width: 782,
         height: 651,
         title: { en: "Strong Foundation Architecture", es: "Cimientos financieros sólidos" },
@@ -432,7 +432,7 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         id: "p3-2",
-        src: "/images/p3-malbrough-2.webp",
+        src: "images/p3-malbrough-2.webp",
         width: 665,
         height: 556,
         title: { en: "Three Questions Carousel Cover", es: "Portada de carrusel: Tres preguntas" },
@@ -443,7 +443,7 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         id: "p3-3",
-        src: "/images/p3-malbrough-3.webp",
+        src: "images/p3-malbrough-3.webp",
         width: 668,
         height: 560,
         title: { en: "Revenue vs. Value Slide", es: "Ingresos frente a valor" },
@@ -454,7 +454,7 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         id: "p3-4",
-        src: "/images/p3-malbrough-4.webp",
+        src: "images/p3-malbrough-4.webp",
         width: 555,
         height: 466,
         title: { en: "Emotion & Logic Venn Diagram", es: "Diagrama de Emoción y Lógica" },
@@ -465,7 +465,7 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         id: "p3-5",
-        src: "/images/p3-malbrough-5.webp",
+        src: "images/p3-malbrough-5.webp",
         width: 447,
         height: 373,
         title: { en: "Longevity in Retirement", es: "Longevidad y retiro" },
@@ -518,7 +518,7 @@ export const PROJECTS: ProjectItem[] = [
     assets: [
       {
         id: "p4-3",
-        src: "/images/p4-berault-3.webp",
+        src: "images/p4-berault-3.webp",
         width: 758,
         height: 759,
         title: {
@@ -532,7 +532,7 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         id: "p4-1",
-        src: "/images/p4-berault-1.webp",
+        src: "images/p4-berault-1.webp",
         width: 762,
         height: 759,
         title: { en: "Start Investing With a Plan", es: "Empezar a invertir con un plan" },
@@ -543,7 +543,7 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         id: "p4-2",
-        src: "/images/p4-berault-2.webp",
+        src: "images/p4-berault-2.webp",
         width: 759,
         height: 758,
         title: { en: "Grow With You", es: "Crecer contigo en cada etapa" },
@@ -606,7 +606,7 @@ export const PROJECTS: ProjectItem[] = [
     assets: [
       {
         id: "p5-1",
-        src: "/images/p5-tregre-1.webp",
+        src: "images/p5-tregre-1.webp",
         width: 670,
         height: 671,
         title: { en: "Decision Fatigue in Healthcare", es: "Fatiga de decisiones en salud" },
@@ -617,7 +617,7 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         id: "p5-2",
-        src: "/images/p5-tregre-2.webp",
+        src: "images/p5-tregre-2.webp",
         width: 674,
         height: 671,
         title: { en: "Options vs. Direction", es: "Opciones frente a dirección" },
@@ -628,7 +628,7 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         id: "p5-4",
-        src: "/images/p5-tregre-4.webp",
+        src: "images/p5-tregre-4.webp",
         width: 643,
         height: 643,
         title: { en: "Why Was My PSLF Denied?", es: "Por qué rechazaron mi PSLF" },
@@ -639,7 +639,7 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         id: "p5-3",
-        src: "/images/p5-tregre-3.webp",
+        src: "images/p5-tregre-3.webp",
         width: 643,
         height: 641,
         title: { en: "The Dual Employment PSLF Trap", es: "La trampa del doble empleo en PSLF" },
@@ -697,7 +697,7 @@ export const PROJECTS: ProjectItem[] = [
     assets: [
       {
         id: "p6-2",
-        src: "/images/p6-ssc-2.webp",
+        src: "images/p6-ssc-2.webp",
         width: 596,
         height: 778,
         badge: "10.9K · Pinned",
@@ -709,7 +709,7 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         id: "p6-1",
-        src: "/images/p6-ssc-1.webp",
+        src: "images/p6-ssc-1.webp",
         width: 712,
         height: 928,
         badge: "2.6K views",
@@ -721,7 +721,7 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         id: "p6-3",
-        src: "/images/p6-ssc-3.webp",
+        src: "images/p6-ssc-3.webp",
         width: 934,
         height: 730,
         badge: "Reels Grid",
@@ -779,7 +779,7 @@ export const PROJECTS: ProjectItem[] = [
     assets: [
       {
         id: "p7-cdmx",
-        src: "/images/p7-jotajay-cdmx.webp",
+        src: "images/p7-jotajay-cdmx.webp",
         width: 352,
         height: 474,
         badge: "264.6K · Pinned",
@@ -791,7 +791,7 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         id: "p7-nola",
-        src: "/images/p7-jotajay-nola.webp",
+        src: "images/p7-jotajay-nola.webp",
         width: 354,
         height: 472,
         badge: "148.7K views",
@@ -803,7 +803,7 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         id: "p7-lena",
-        src: "/images/p7-jotajay-lena.webp",
+        src: "images/p7-jotajay-lena.webp",
         width: 362,
         height: 466,
         badge: "112.1K views",
@@ -815,7 +815,7 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         id: "p7-bonvi",
-        src: "/images/p7-jotajay-bonvi.webp",
+        src: "images/p7-jotajay-bonvi.webp",
         width: 358,
         height: 472,
         badge: "95K views",
@@ -827,7 +827,7 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         id: "p7-madrid",
-        src: "/images/p7-jotajay-madrid.webp",
+        src: "images/p7-jotajay-madrid.webp",
         width: 356,
         height: 464,
         badge: "74.3K views",
