@@ -109,28 +109,28 @@ export function AboutSection({ locale }: AboutSectionProps) {
             </motion.h2>
           </div>
 
-          <div className="mt-14 grid items-end gap-12 lg:mt-16 lg:grid-cols-12 lg:gap-10">
+          <div className="mt-12 grid items-end gap-8 lg:mt-16 lg:grid-cols-12 lg:gap-10">
             {/* Left narrative column */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.65 }}
-              className="space-y-6 pb-4 lg:col-span-4 lg:pb-20"
+              className="order-1 space-y-5 lg:col-span-4 lg:space-y-6 lg:pb-20"
             >
-              <p className="font-editorial text-[1.12rem] leading-[1.78] text-[#7A0B0B] sm:text-[1.18rem]">
+              <p className="font-editorial text-[1.08rem] leading-[1.78] text-[#7A0B0B] sm:text-[1.18rem]">
                 {copy.leftP1}
               </p>
-              <p className="font-editorial text-[1.12rem] leading-[1.78] text-[#7A0B0B] sm:text-[1.18rem]">
+              <p className="font-editorial text-[1.08rem] leading-[1.78] text-[#7A0B0B] sm:text-[1.18rem]">
                 {copy.leftP2}
               </p>
             </motion.div>
 
-            {/* Centerpiece cutout portrait anchored flush to the crimson band below */}
-            <div className="relative flex justify-center overflow-hidden lg:col-span-4">
+            {/* Centerpiece cutout portrait: anchored flush to crimson band on BOTH mobile and desktop */}
+            <div className="order-3 relative flex justify-center overflow-hidden pt-4 lg:order-2 lg:col-span-4 lg:pt-0">
               <motion.div
                 style={{ y: portraitY }}
-                className="relative z-10 -mb-6 w-full max-w-[360px] sm:max-w-[420px]"
+                className="relative z-10 -mb-6 w-full max-w-[320px] sm:max-w-[390px] lg:max-w-[420px]"
               >
                 <img
                   src="images/juliana-cutout.webp"
@@ -149,15 +149,15 @@ export function AboutSection({ locale }: AboutSectionProps) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.65, delay: 0.08 }}
-              className="space-y-6 pb-12 lg:col-span-4 lg:pb-20 lg:text-right"
+              className="order-2 space-y-5 lg:order-3 lg:col-span-4 lg:space-y-6 lg:pb-20 lg:text-right"
             >
-              <p className="font-editorial text-[1.12rem] leading-[1.78] text-[#7A0B0B] sm:text-[1.18rem]">
+              <p className="font-editorial text-[1.08rem] leading-[1.78] text-[#7A0B0B] sm:text-[1.18rem]">
                 {copy.rightP1}
               </p>
-              <p className="font-editorial text-[1.12rem] leading-[1.78] text-[#7A0B0B] sm:text-[1.18rem]">
+              <p className="font-editorial text-[1.08rem] leading-[1.78] text-[#7A0B0B] sm:text-[1.18rem]">
                 {copy.rightP2}
               </p>
-              <p className="font-editorial italic text-[1.12rem] leading-[1.78] text-[#990404] sm:text-[1.18rem]">
+              <p className="font-editorial italic text-[1.08rem] leading-[1.78] text-[#990404] sm:text-[1.18rem]">
                 {copy.rightP3}
               </p>
             </motion.div>

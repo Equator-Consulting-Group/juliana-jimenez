@@ -405,9 +405,9 @@ export function ProjectsShowcase({
         </div>
       </div>
 
-      {/* Flat, borderless sticky typographic filter strip */}
+      {/* Flat, borderless sticky typographic filter strip (single sleek row on mobile) */}
       <div className="sticky top-16 z-30 bg-[#FAF8F5]/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-6 py-4 sm:px-10 lg:px-14">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-5 py-3.5 sm:px-10 sm:py-4 lg:px-14">
           <div
             role="tablist"
             aria-label={
@@ -415,7 +415,7 @@ export function ProjectsShowcase({
                 ? "Filter projects by category"
                 : "Filtrar proyectos por categoría"
             }
-            className="flex flex-wrap items-center gap-x-7 gap-y-2"
+            className="no-scrollbar flex min-w-0 items-center gap-x-5 overflow-x-auto whitespace-nowrap sm:gap-x-7"
           >
             {categories.map((cat) => {
               const active = category === cat.id;
@@ -426,7 +426,7 @@ export function ProjectsShowcase({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setCategory(cat.id)}
-                  className={`relative cursor-pointer py-1 text-xs font-bold tracking-[0.14em] uppercase transition-colors ${
+                  className={`relative shrink-0 cursor-pointer py-1 text-[11px] font-bold tracking-[0.14em] uppercase transition-colors sm:text-xs ${
                     active
                       ? "text-[#AA1313]"
                       : "text-[#590A0A]/60 hover:text-[#AA1313]"
@@ -454,7 +454,7 @@ export function ProjectsShowcase({
             aria-label={
               locale === "en" ? "Project view layout" : "Modo de vista de proyectos"
             }
-            className="flex items-center gap-5 text-xs font-bold tracking-[0.16em] uppercase"
+            className="flex shrink-0 items-center gap-3.5 text-[11px] font-bold tracking-[0.15em] uppercase sm:gap-5 sm:text-xs"
           >
             <button
               type="button"

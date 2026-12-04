@@ -152,6 +152,16 @@ body {
   opacity: 1;
 }
 
+/* Hide scrollbar on horizontal mobile filter strip while preserving scroll */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Selection styling matching Juliana's crimson ink */
 ::selection {
   background-color: #aa1313;

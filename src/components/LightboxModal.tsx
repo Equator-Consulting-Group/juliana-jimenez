@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { SocialIcon } from "./SocialIcons";
@@ -22,6 +22,8 @@ export function LightboxModal({
   onClose,
   onChangeIndex,
 }: LightboxModalProps) {
+  const touchStartX = useRef<number | null>(null);
+
   useEffect(() => {
     if (!project) return;
     const prevOverflow = document.body.style.overflow;
@@ -91,7 +93,30 @@ export function LightboxModal({
                 </span>
               </div>
 
-              <div className="relative my-6 flex min-h-[280px] flex-1 items-center justify-center sm:min-h-[430px]">
+              <div
+                onTouchStart={(e) => {
+                  touchStartX.current = e.touches[0]?.clientX ?? null;
+                }}
+                onTouchEnd={(e) => {
+                  if (touchStartX.current === null || project.assets.length <= 1) {
+                    return;
+                  }
+                  const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+                  const delta = endX - touchStartX.current;
+                  touchStartX.current = null;
+                  if (Math.abs(delta) > 40) {
+                    if (delta < 0) {
+                      onChangeIndex((assetIndex + 1) % project.assets.length);
+                    } else {
+                      onChangeIndex(
+                        (assetIndex - 1 + project.assets.length) %
+                          project.assets.length
+                      );
+                    }
+                  }
+                }}
+                className="relative my-6 flex min-h-[280px] flex-1 items-center justify-center sm:min-h-[430px]"
+              >
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={project.assets[assetIndex].id}

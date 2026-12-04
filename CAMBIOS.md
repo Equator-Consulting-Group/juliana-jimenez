@@ -37,3 +37,12 @@
 - **Estado de despliegue:** En vivo en `https://equator-consulting-group.github.io/juliana-jimenez/` (`https_enforced: true`, mantiene `noindex, nofollow` mientras sea enlace de entrega directa).
 - **Como volver atras:** `git revert` sobre `main` dispara automaticamente un redespliegue limpio, o desactivar GitHub Pages en Settings -> Pages del repositorio `Equator-Consulting-Group/juliana-jimenez`.
 - **Pendiente:** Confirmacion de Isaac si desea subir `nivel_actual` a 3 en `~/.claude/verificacion/registro.tsv` ahora que el CI corre en `main`, y quitar `noindex` cuando Juliana quiera que Google lo indexe.
+
+## 2026-12-04 · Pulido movil (retrato anclado al bloque carmesi, filtro en una fila y swipe tactil)
+
+- **Agente:** Antigravity (Gemini)
+- **Que se cambio y por que:**
+  - En movil (`< lg`), el retrato recortado en `AboutSection.tsx` ahora queda al final de la columna de texto (`order-3 lg:order-2`) para apoyarse a sangre sobre el bloque rojo `#990404` igual que en escritorio, sin borde flotante entre parrafos.
+  - La barra de filtros fija en `ProjectsShowcase.tsx` pasa a una sola fila con scroll horizontal limpio (`.no-scrollbar`) en telefono para no ocupar altura innecesaria.
+  - El Lightbox (`LightboxModal.tsx`) soporta gesto tactil swipe izquierda/derecha para recorrer las piezas con el pulgar desde el celular.
+- **Estado de despliegue:** Enviado a `main` para redespliegue automatico en `https://equator-consulting-group.github.io/juliana-jimenez/`.
